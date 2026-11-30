@@ -6,6 +6,13 @@ export const metadata: Metadata = { title: "What's new", description: 'Every Hal
 
 // Newest first. Matches the release notes on GitHub (Halodial/releases).
 const RELEASE_LIST: [version: string, date: string, items: string[]][] = [
+  ['1.3.1', '30 November 2026', [
+    'Animated covers: albums with Apple Music\'s moving artwork now play it on the desktop, Lock Screen, StandBy, widget and full player.',
+    'Drag the mini player to a side of the screen to tuck it away. Dragging the player and the widget works again.',
+    'Screenshots now include Halodial\'s own windows, like Settings and the players.',
+    'No more "Halodial is sharing your screen": listening to the music\'s pace is now off unless you turn it on, and Settings says when macOS will show it.',
+    'Settings previews for the desktop, Lock Screen and StandBy fit their boxes.',
+  ]],
   ['1.3.0', '30 November 2026', [
     'Music: Halodial follows Spotify, Music and YouTube (or anything playing in a browser). Turn on a mini player, a menu bar player, a desktop widget, or a desktop that becomes the song, its colours flowing behind your icons at the song\'s pace.',
     'The Lock Screen shows the song with a big clock and its controls. StandBy: when the Mac sits idle while music plays, the screen becomes the cover, a clock and the lyrics.',

@@ -1,10 +1,11 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 
-// Real Halodial, recorded from the app itself (with a made-up song and cover, so no artist's artwork is on the site).
+// Real Halodial, recorded from the app itself with real songs and their Apple Music animated covers (the lyrics clip
+// uses a made-up song, so no real lyrics appear on the site).
 type Shot = { name: string; caption: string; still: string; video?: string };
 const SHOTS: Shot[] = [
-  { name: 'Desktop', caption: 'While it plays, your desktop becomes the song: a grainy gradient in the cover’s own colours, flowing behind your icons. Play and next on hover.',
+  { name: 'Desktop', caption: 'While it plays, your desktop becomes the song: a grainy gradient in the cover’s own colours behind your icons, and Apple Music’s animated cover when the album has one. Play and next on hover.',
     still: '/music/desktop-poster.webp', video: '/music/desktop' },
   { name: 'Lyrics', caption: 'Timed lyrics light up word by word: full screen, in the players, the menu bar, the desktop and on the Lock Screen.',
     still: '/music/lyrics-poster.webp', video: '/music/lyrics' },
