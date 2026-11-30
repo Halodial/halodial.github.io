@@ -1,24 +1,17 @@
 import HeroDial from '@/components/HeroDial';
 import TryCard from '@/components/TryCard';
 import SectionHead from '@/components/SectionHead';
-import ProductCards from '@/components/ProductCards';
 import EdgeSlide from '@/components/EdgeSlide';
 import CaptureShow from '@/components/CaptureShow';
 import MusicShow from '@/components/MusicShow';
 import Bento from '@/components/Bento';
 import SlotTour from '@/components/SlotTour';
-import BeforeAfter from '@/components/BeforeAfter';
-import Keyboard from '@/components/Keyboard';
-import AppsDiagram from '@/components/AppsDiagram';
-import FileIcon from '@/components/FileIcon';
 import PrivateRing from '@/components/PrivateRing';
 import CopyCommand from '@/components/CopyCommand';
 import { DownloadIcon } from '@/components/Icon';
 import { DMG, RELEASES } from '@/components/Footer';
-import { ALL_FORMATS, RECIPES } from '@/lib/content';
 
 export default function Home() {
-  const half = Math.ceil(ALL_FORMATS.length / 2);
   return (
     <>
       <section className="hero" id="top">
@@ -35,17 +28,20 @@ export default function Home() {
         <HeroDial />
       </section>
 
+      <section id="film" className="section">
+        <div className="wrap">
+          <SectionHead title="Watch it." soft="Forty seconds, start to finish." />
+          <div className="film" data-rise>
+            <video src="/film/launch-v1.mp4" poster="/film/launch-v1.webp" controls playsInline preload="none"
+                   aria-label="Halodial launch video: the dial converting a photo, editing and sharing, capture with text, trackpad edges and music." />
+          </div>
+        </div>
+      </section>
+
       <section id="slots" className="section">
         <div className="wrap">
           <SectionHead title="One dial." soft="Four slots, every file." href="/try/" link="Try it" />
           <SlotTour />
-        </div>
-      </section>
-
-      <section id="ways" className="section">
-        <div className="wrap">
-          <SectionHead title="Three ways in." soft="No windows to open." href="/try/" link="Try them" />
-          <ProductCards />
         </div>
       </section>
 
@@ -65,7 +61,7 @@ export default function Home() {
 
       <section id="music" className="section">
         <div className="wrap">
-          <SectionHead title="Your music, everywhere." soft="Spotify, Music and YouTube." />
+          <SectionHead title="Your music, everywhere." soft="Spotify and Music." />
           <MusicShow />
         </div>
       </section>
@@ -80,63 +76,6 @@ export default function Home() {
         <div className="wrap">
           <SectionHead title="Small tools," soft="kept where your hands are." href="/try/" link="Full playground" />
           <Bento />
-        </div>
-      </section>
-
-      <section id="quality" className="section">
-        <div className="wrap">
-          <SectionHead title="See the difference." soft="Then pick the quality." href="/formats/" link="Every format" />
-          <BeforeAfter />
-        </div>
-      </section>
-
-      <section id="apps" className="section">
-        <div className="wrap">
-          <AppsDiagram />
-        </div>
-      </section>
-
-      <section id="keys" className="section">
-        <div className="wrap">
-          <SectionHead title="A key for everything." soft="Change any of them." href="/help/" link="All shortcuts" />
-          <Keyboard />
-        </div>
-      </section>
-
-      <section id="recipes" className="section">
-        <div className="wrap">
-          <SectionHead title="Recipes." soft="Several steps, one choice." href="/recipes/" link="All recipes" />
-          <ul className="recipes three" data-rise>
-            {RECIPES.slice(0, 3).map(r => (
-              <li key={r.name} className="recipe">
-                <div className="recipe-flow" aria-hidden="true">
-                  <span className="rf-file"><FileIcon name={r.file} size={40} /></span>
-                  <span className="rf-steps">{r.steps.map(st => <span key={st} className="rf-step">{st}</span>)}</span>
-                  <span className="rf-file out"><FileIcon name={r.out} size={40} /></span>
-                </div>
-                <div className="recipe-meta"><div><h3>{r.name}</h3><p>{r.text}</p></div></div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section id="formats" className="section formats-teaser">
-        <div className="wrap">
-          <SectionHead title="The formats" soft="you actually use." href="/formats/" link="Every format" />
-          <p className="lede">Pictures, video, audio, PDFs, documents, spreadsheets, slides and archives. The common ones are on the dial from the start; everything else is one switch away.</p>
-          <div className="stats">
-            <div><b data-count data-to={ALL_FORMATS.length}>{ALL_FORMATS.length}</b><span>formats</span></div>
-            <div><b data-count data-to={8}>8</b><span>kinds of file</span></div>
-            <div><b data-count data-from={100} data-to={0}>0</b><span>uploads</span></div>
-          </div>
-        </div>
-        <div className="strip" aria-hidden="true">
-          {[ALL_FORMATS.slice(0, half), ALL_FORMATS.slice(half)].map((row, i) => (
-            <div key={i} className={`strip-row${i ? ' reverse' : ''}`}>
-              {[...row, ...row].map((f, j) => <span key={j}>{f}</span>)}
-            </div>
-          ))}
         </div>
       </section>
 

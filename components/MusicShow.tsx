@@ -23,7 +23,7 @@ const FEATURES: [icon: string, title: string, line: string][] = [
   ['desktop', 'Living desktop', 'The cover’s colours, flowing behind your icons.'],
   ['quote', 'Timed lyrics', 'Word by word, everywhere it plays.'],
   ['play-circle', 'Animated covers', 'Apple Music’s moving artwork.'],
-  ['music', 'Spotify, Music, YouTube', 'Follows whatever is playing.'],
+  ['music', 'Spotify and Music', 'Follows whichever is playing.'],
   ['headphones', 'Sound output', 'AirPods battery and listening modes.'],
   ['clock', 'StandBy', 'An idle Mac becomes the song.'],
   ['battery', 'Light on battery', 'About 2% CPU while it plays.'],

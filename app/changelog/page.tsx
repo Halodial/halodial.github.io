@@ -6,6 +6,16 @@ export const metadata: Metadata = { title: "What's new", description: 'Every Hal
 
 // Newest first. Matches the release notes on GitHub (Halodial/releases).
 const RELEASE_LIST: [version: string, date: string, items: string[]][] = [
+  ['1.3.2', '1 December 2026', [
+    'A livelier moving gradient behind your music that costs almost nothing to run. A new song\'s colours spread out from the artwork, and the gradient settles darker when you pause.',
+    'Tuck the mini player like a tab: drag it past a side of the screen and it becomes a small arrow at the edge; click it to bring the player back.',
+    'Drag the mini player from anywhere on it, including with three-finger drag. Window managers like Rectangle no longer snap it into a tile.',
+    'Sharper animated covers on a full-screen Lock Screen, and sharper covers for songs from your own country\'s store.',
+    'YouTube and other browser audio now show only in the dial\'s Music ring; the desktop, players and Lock Screen stay with Music and Spotify.',
+    'The dial offers JPEG for PNG pictures, and Make PDF makes normal-sized pages with much smaller files.',
+    'Capture card: Text closes the card like Copy, and the small round buttons are easier to hit.',
+    'No more square shadow edges around the desktop artwork and the widget. Halodial also uses less power when idle.',
+  ]],
   ['1.3.1', '30 November 2026', [
     'Animated covers: albums with Apple Music\'s moving artwork now play it on the desktop, Lock Screen, StandBy, widget and full player.',
     'Drag the mini player to a side of the screen to tuck it away. Dragging the player and the widget works again.',
