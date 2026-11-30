@@ -4,6 +4,7 @@ import SectionHead from '@/components/SectionHead';
 import ProductCards from '@/components/ProductCards';
 import EdgeSlide from '@/components/EdgeSlide';
 import CaptureShow from '@/components/CaptureShow';
+import MusicShow from '@/components/MusicShow';
 import Bento from '@/components/Bento';
 import SlotTour from '@/components/SlotTour';
 import BeforeAfter from '@/components/BeforeAfter';
@@ -59,6 +60,13 @@ export default function Home() {
         <div className="wrap">
           <SectionHead title="Capture anything." soft="Then point at what matters." />
           <CaptureShow />
+        </div>
+      </section>
+
+      <section id="music" className="section">
+        <div className="wrap">
+          <SectionHead title="Your music, everywhere." soft="Spotify, Music and YouTube." />
+          <MusicShow />
         </div>
       </section>
 

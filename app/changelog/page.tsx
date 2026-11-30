@@ -6,6 +6,15 @@ export const metadata: Metadata = { title: "What's new", description: 'Every Hal
 
 // Newest first. Matches the release notes on GitHub (Halodial/releases).
 const RELEASE_LIST: [version: string, date: string, items: string[]][] = [
+  ['1.3.0', '30 November 2026', [
+    'Music: Halodial follows Spotify, Music and YouTube (or anything playing in a browser). Turn on a mini player, a menu bar player, a desktop widget, or a desktop that becomes the song, its colours flowing behind your icons at the song\'s pace.',
+    'The Lock Screen shows the song with a big clock and its controls. StandBy: when the Mac sits idle while music plays, the screen becomes the cover, a clock and the lyrics.',
+    'Timed lyrics that light up word by word: in the players, full screen, in the menu bar, on the desktop and the Lock Screen. Lyrics in other languages can show a translation (macOS 15).',
+    'In the dial: the launcher\'s Music ring shows the cover in the hub and the song round the rim. Circle Position to seek; Favourite, Lyrics and a Sleep timer are there too.',
+    'Sound output with AirPods battery and listening modes, a sleep timer that fades out, music shortcuts, a Now Playing card to share, Last.fm scrobbling and Discord status.',
+    'Light on battery: the animation pauses on Low Power Mode and while windows cover the desktop. The desktop, widget and lyrics hide while you share your screen.',
+    'Fixed: a capture sometimes needing two clicks, or making two or three cards.',
+  ]],
   ['1.2.0', '21 November 2026', [
     'Capture: press ⇧⌘2, then drag an area, click a window or press Space for the whole screen. A magnifier shows the pixels and colour under the pointer; Tab copies the colour.',
     'The capture card: Copy, Save, Edit, Text (reads the words in the capture on your Mac) and Pin (floats it above everything). Drag it into any app.',
