@@ -34,7 +34,7 @@ const FEATURES: [icon: string, title: string, line: string][] = [
  *  actually playing, then the old one is dropped (swapping a single <video> flashed its poster / a blank frame).
  *  Reduce Motion: first frames only, no autoplay, no fade. */
 type Layer = { key: number; i: number; ready: boolean };
-const LEAD = 1.6;  // seconds before a clip ends that the next one starts (load ~0.3 s + the 0.9 s fade)
+const LEAD = 2;  // seconds before a clip ends that the next one starts (its load + the 0.9 s fade)
 
 export default function MusicShow() {
   const root = useRef<HTMLDivElement>(null);
@@ -53,6 +53,16 @@ export default function MusicShow() {
     if (frame.current) io.observe(frame.current);
     return () => io.disconnect();
   }, []);
+
+  // while a clip plays, the next one downloads into the browser's cache, so the handover never waits on the network
+  // (an 8 MB clip took longer than the lead on a normal connection: the current clip froze on its last frame)
+  const fetched = useRef(new Set<number>());
+  useEffect(() => {
+    const n = (i + 1) % SHOTS.length;
+    if (!onScreen || still || fetched.current.has(n)) return;
+    fetched.current.add(n);
+    fetch(`${SHOTS[n].video}.mp4`).then(r => r.blob()).catch(() => fetched.current.delete(n));
+  }, [i, onScreen, still]);
 
   /** Goes to a clip: a new layer on top (the current one keeps playing underneath until the new one is ready). */
   const go = (n: number) => {

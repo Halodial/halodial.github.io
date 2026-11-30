@@ -28,16 +28,6 @@ export default function Home() {
         <HeroDial />
       </section>
 
-      <section id="film" className="section">
-        <div className="wrap">
-          <SectionHead title="Watch it." soft="Forty seconds, start to finish." />
-          <div className="film" data-rise>
-            <video src="/film/launch-v1.mp4" poster="/film/launch-v1.webp" controls playsInline preload="none"
-                   aria-label="Halodial launch video: the dial converting a photo, editing and sharing, capture with text, trackpad edges and music." />
-          </div>
-        </div>
-      </section>
-
       <section id="slots" className="section">
         <div className="wrap">
           <SectionHead title="One dial." soft="Four slots, every file." href="/try/" link="Try it" />
