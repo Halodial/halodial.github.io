@@ -6,15 +6,15 @@ import Icon from './Icon';
 // animated covers (the lyrics clip uses a made-up song, so no real lyrics appear on the site).
 type Shot = { name: string; caption: string; video: string; glow: string };
 const SHOTS: Shot[] = [
-  { name: 'Lock Screen', video: '/music/lock', glow: '#3d6fa8',
+  { name: 'Lock Screen', video: '/music/lock-v2', glow: '#3d6fa8',
     caption: 'Lock your Mac and the song stays: its animated cover full screen, a big clock and the controls.' },
-  { name: 'Desktop', video: '/music/desktop', glow: '#a873d6',
+  { name: 'Desktop', video: '/music/desktop-v2', glow: '#a873d6',
     caption: 'While it plays, your desktop becomes the song: the cover’s colours flowing behind your icons, its animated cover in the middle, and the song in your menu bar.' },
-  { name: 'Lyrics', video: '/music/lyrics', glow: '#b8333a',
+  { name: 'Lyrics', video: '/music/lyrics-v2', glow: '#3a5a7a',
     caption: 'Timed lyrics light up word by word: full screen, in the players, the menu bar, the desktop and on the Lock Screen.' },
-  { name: 'StandBy', video: '/music/standby', glow: '#9a6b52',
+  { name: 'StandBy', video: '/music/standby-v2', glow: '#9a6b52',
     caption: 'Leave the Mac for a few minutes while music plays and the screen becomes the song, with the time.' },
-  { name: 'Players', video: '/music/players', glow: '#b8b04a',
+  { name: 'Players', video: '/music/players-v2', glow: '#b8b04a',
     caption: 'A full player and a menu bar pill, a slim mini player that tucks into a screen edge, and a widget for your desktop.' },
 ];
 
@@ -36,7 +36,6 @@ export default function MusicShow() {
   const frame = useRef<HTMLDivElement>(null);  // watched for being on screen (the section with its features is tall)
   const video = useRef<HTMLVideoElement>(null);
   const [i, setI] = useState(0);
-  const [progress, setProgress] = useState(0);
   const [onScreen, setOnScreen] = useState(false);
   const [still, setStill] = useState(false);
   const shot = SHOTS[i];
@@ -51,7 +50,6 @@ export default function MusicShow() {
   useEffect(() => {
     const v = video.current;
     if (!v) return;
-    setProgress(0);
     if (onScreen && !still) v.play().catch(() => {}); else v.pause();
   }, [onScreen, still, i]);
 
@@ -60,10 +58,8 @@ export default function MusicShow() {
       <div className="music-window" ref={frame}>
         <div className="music-chrome" aria-hidden="true"><i /><i /><i /><span>{shot.name}</span></div>
         <div className="music-media">
-          {!still && <span className="music-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />}
           <video key={shot.name} ref={video} src={`${shot.video}.mp4`} muted playsInline preload="auto" poster={`${shot.video}.webp`}
                  aria-label={`${shot.name}: ${shot.caption}`}
-                 onTimeUpdate={e => { const v = e.currentTarget; if (v.duration) setProgress(v.currentTime / v.duration); }}
                  onEnded={() => setI(k => (k + 1) % SHOTS.length)}
                  onError={() => setI(k => (k + 1) % SHOTS.length)} />
         </div>
