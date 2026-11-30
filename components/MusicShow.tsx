@@ -34,19 +34,18 @@ const FEATURES: [icon: string, title: string, line: string][] = [
  *  actually playing, then the old one is dropped (swapping a single <video> flashed its poster / a blank frame).
  *  Reduce Motion: first frames only, no autoplay, no fade. */
 type Layer = { key: number; i: number; ready: boolean };
+const LEAD = 1.6;  // seconds before a clip ends that the next one starts (load ~0.3 s + the 0.9 s fade)
 
 export default function MusicShow() {
   const root = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);  // watched for being on screen (the section with its features is tall)
   const media = useRef<HTMLDivElement>(null);
-  const hold = useRef<ReturnType<typeof setTimeout> | null>(null);  // the pause on a clip's last frame
+  const advanced = useRef(-1);  // the layer that has already started the next clip (timeupdate fires often)
   const [i, setI] = useState(0);
   const [layers, setLayers] = useState<Layer[]>([{ key: 0, i: 0, ready: false }]);
   const [onScreen, setOnScreen] = useState(false);
   const [still, setStill] = useState(false);
   const shot = SHOTS[i];
-
-  useEffect(() => () => { if (hold.current) clearTimeout(hold.current); }, []);
 
   useEffect(() => {
     setStill(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -57,7 +56,6 @@ export default function MusicShow() {
 
   /** Goes to a clip: a new layer on top (the current one keeps playing underneath until the new one is ready). */
   const go = (n: number) => {
-    if (hold.current) { clearTimeout(hold.current); hold.current = null; }
     if (n === i) return;
     setI(n);
     setLayers(ls => [...ls.filter(l => l.ready).slice(-1), { key: (ls[ls.length - 1]?.key ?? 0) + 1, i: n, ready: false }]);
@@ -93,11 +91,15 @@ export default function MusicShow() {
                      aria-hidden={!top} aria-label={top ? `${s.name}: ${s.caption}` : undefined}
                      onPlaying={() => { if (!l.ready) ready(l.key); }}
                      onLoadedData={e => { if (still && !l.ready) { e.currentTarget.pause(); ready(l.key); } }}
-                     onEnded={() => {  // rest on the last frame for a moment, then fade to the next clip
-                       if (!top) return;
-                       if (hold.current) clearTimeout(hold.current);
-                       hold.current = setTimeout(() => go((l.i + 1) % SHOTS.length), 1000);
+                     // the next clip starts while this one is still moving, like a tab click: it loads and fades in
+                     // over the last moments (holding the last frame, then loading, read as a stall)
+                     onTimeUpdate={e => {
+                       const v = e.currentTarget;
+                       if (!top || still || advanced.current === l.key || !(v.duration - v.currentTime < LEAD)) return;
+                       advanced.current = l.key;
+                       go((l.i + 1) % SHOTS.length);
                      }}
+                     onEnded={() => { if (top && advanced.current !== l.key) { advanced.current = l.key; go((l.i + 1) % SHOTS.length); } }}
                      onError={() => { if (top) go((l.i + 1) % SHOTS.length); }} />
             );
           })}
