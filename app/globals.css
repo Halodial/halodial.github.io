@@ -862,8 +862,9 @@ code { font: .88em var(--mono); padding: .12em .4em; border-radius: 6px; backgro
 .music-chrome i:nth-child(1) { background: #ff5f57; } .music-chrome i:nth-child(2) { background: #febc2e; } .music-chrome i:nth-child(3) { background: #28c840; }
 .music-chrome span { margin: 0 auto; transform: translateX(-26px); font: 600 12px/1 var(--body); color: var(--faint); }
 .music-media { aspect-ratio: 1470 / 956; background: #111; }
-.music-media video { display: block; width: 100%; height: 100%; object-fit: cover; animation: music-in .5s ease-out; }
-@keyframes music-in { from { opacity: 0; } to { opacity: 1; } }
+.music-media { position: relative; overflow: hidden; }
+.music-media video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .55s ease; }
+.music-media video.shown { opacity: 1; }
 .music-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
 .music-tabs button { font: 600 13px/1 var(--body); padding: 10px 15px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.02); color: var(--muted); cursor: pointer; transition: color .2s, background .2s, border-color .2s; }
 .music-tabs button:hover { color: var(--ink); border-color: var(--line-strong); }
@@ -878,4 +879,4 @@ code { font: .88em var(--mono); padding: .12em .4em; border-radius: 6px; backgro
 @media (max-width: 900px) { .music-features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .music-features { grid-template-columns: 1fr; } }
 .music-caption { margin: 14px 0 0; color: var(--muted); max-width: 64ch; min-height: 3em; }
-@media (prefers-reduced-motion: reduce) { .music-media video { animation: none; } .music-tabs button, .music-show::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .music-media video { transition: none; } .music-tabs button, .music-show::before { transition: none; } }
