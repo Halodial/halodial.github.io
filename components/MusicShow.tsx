@@ -39,11 +39,14 @@ export default function MusicShow() {
   const root = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);  // watched for being on screen (the section with its features is tall)
   const media = useRef<HTMLDivElement>(null);
+  const hold = useRef<ReturnType<typeof setTimeout> | null>(null);  // the pause on a clip's last frame
   const [i, setI] = useState(0);
   const [layers, setLayers] = useState<Layer[]>([{ key: 0, i: 0, ready: false }]);
   const [onScreen, setOnScreen] = useState(false);
   const [still, setStill] = useState(false);
   const shot = SHOTS[i];
+
+  useEffect(() => () => { if (hold.current) clearTimeout(hold.current); }, []);
 
   useEffect(() => {
     setStill(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -54,6 +57,7 @@ export default function MusicShow() {
 
   /** Goes to a clip: a new layer on top (the current one keeps playing underneath until the new one is ready). */
   const go = (n: number) => {
+    if (hold.current) { clearTimeout(hold.current); hold.current = null; }
     if (n === i) return;
     setI(n);
     setLayers(ls => [...ls.filter(l => l.ready).slice(-1), { key: (ls[ls.length - 1]?.key ?? 0) + 1, i: n, ready: false }]);
@@ -72,7 +76,7 @@ export default function MusicShow() {
   const ready = (key: number) => {
     setLayers(ls => ls.map(l => (l.key === key ? { ...l, ready: true } : l)));
     // once the fade has finished, the clips underneath go
-    setTimeout(() => setLayers(ls => { const at = ls.findIndex(l => l.key === key); return at > 0 ? ls.slice(at) : ls; }), 650);
+    setTimeout(() => setLayers(ls => { const at = ls.findIndex(l => l.key === key); return at > 0 ? ls.slice(at) : ls; }), 1000);
   };
 
   return (
@@ -89,7 +93,11 @@ export default function MusicShow() {
                      aria-hidden={!top} aria-label={top ? `${s.name}: ${s.caption}` : undefined}
                      onPlaying={() => { if (!l.ready) ready(l.key); }}
                      onLoadedData={e => { if (still && !l.ready) { e.currentTarget.pause(); ready(l.key); } }}
-                     onEnded={() => { if (top) go((l.i + 1) % SHOTS.length); }}
+                     onEnded={() => {  // rest on the last frame for a moment, then fade to the next clip
+                       if (!top) return;
+                       if (hold.current) clearTimeout(hold.current);
+                       hold.current = setTimeout(() => go((l.i + 1) % SHOTS.length), 1000);
+                     }}
                      onError={() => { if (top) go((l.i + 1) % SHOTS.length); }} />
             );
           })}
