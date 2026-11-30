@@ -20,6 +20,7 @@ export default function Privacy() {
             <li><strong>Lyrics</strong> come from LRCLIB (lrclib.net), which receives the song&apos;s title, artist, album and length. Turn it off in Settings › Music.</li>
             <li><strong>Large covers and Apple Music links</strong> come from Apple&apos;s iTunes Search, which receives the title and artist. Turn it off in Settings › Music.</li>
             <li><strong>YouTube covers</strong> are the video&apos;s thumbnail, loaded from YouTube&apos;s image server (i.ytimg.com).</li>
+            <li><strong>Animated covers</strong>: for albums with Apple Music&apos;s moving artwork, Halodial reads the album&apos;s public page on music.apple.com and plays the looping video from Apple&apos;s servers. Turn it off in Settings › Music.</li>
             <li><strong>Last.fm and Discord</strong> receive what you play only if you connect them. Your Last.fm keys stay in your Mac&apos;s Keychain.</li>
           </ul>
           <p>The live waveform and the desktop&apos;s pace listen to how loud the Mac is playing, on your Mac. Nothing is recorded or kept. Lyric translations are made on your Mac by macOS.</p>
