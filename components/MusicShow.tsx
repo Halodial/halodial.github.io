@@ -45,7 +45,10 @@ export default function MusicShow() {
   const [layers, setLayers] = useState<Layer[]>([{ key: 0, i: 0, ready: false }]);
   const [onScreen, setOnScreen] = useState(false);
   const [still, setStill] = useState(false);
-  const shot = SHOTS[i];
+  // what's on screen: the pill, caption, title and glow move when the next clip starts fading in, not when it's asked
+  // for (the pill used to jump first and the video followed a moment later)
+  const [shown, setShown] = useState(0);
+  const shot = SHOTS[shown];
 
   useEffect(() => {
     setStill(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -81,8 +84,9 @@ export default function MusicShow() {
     });
   }, [onScreen, still, layers]);
 
-  const ready = (key: number) => {
-    setLayers(ls => ls.map(l => (l.key === key ? { ...l, ready: true } : l)));
+  const ready = (key: number, clip: number) => {
+    setShown(clip);
+    setLayers(ls => ls.map(x => (x.key === key ? { ...x, ready: true } : x)));
     // once the fade has finished, the clips underneath go
     setTimeout(() => setLayers(ls => { const at = ls.findIndex(l => l.key === key); return at > 0 ? ls.slice(at) : ls; }), 1000);
   };
@@ -99,8 +103,8 @@ export default function MusicShow() {
                      poster={still || l.key === 0 ? `${s.video}.webp` : undefined}
                      className={l.ready || still || l.key === 0 ? 'shown' : ''}
                      aria-hidden={!top} aria-label={top ? `${s.name}: ${s.caption}` : undefined}
-                     onPlaying={() => { if (!l.ready) ready(l.key); }}
-                     onLoadedData={e => { if (still && !l.ready) { e.currentTarget.pause(); ready(l.key); } }}
+                     onPlaying={() => { if (!l.ready) ready(l.key, l.i); }}
+                     onLoadedData={e => { if (still && !l.ready) { e.currentTarget.pause(); ready(l.key, l.i); } }}
                      // the next clip starts while this one is still moving, like a tab click: it loads and fades in
                      // over the last moments (holding the last frame, then loading, read as a stall)
                      onTimeUpdate={e => {
@@ -117,7 +121,7 @@ export default function MusicShow() {
       </div>
       <div className="music-tabs" role="tablist" aria-label="Where Halodial shows your music">
         {SHOTS.map((s, k) => (
-          <button key={s.name} role="tab" aria-selected={k === i} className={k === i ? 'on' : ''} onClick={() => go(k)}>
+          <button key={s.name} role="tab" aria-selected={k === shown} className={k === shown ? 'on' : ''} onClick={() => go(k)}>
             {s.name}
           </button>
         ))}
