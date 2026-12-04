@@ -31,6 +31,8 @@ export default function PageTransition() {
       if (!a || a.target || a.hasAttribute('download')) return;
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin || url.pathname === location.pathname || /\.(dmg|sh|png|svg)$/.test(url.pathname)) return;
+      // within the manual, pages change like a document: no sweep
+      if (url.pathname.startsWith('/manual/') && location.pathname.startsWith('/manual')) return;
       e.preventDefault();
       const spot = `${e.clientX}px ${e.clientY}px`;
       try { sessionStorage.setItem('halo-nav', spot); } catch { /* storage blocked: just no arrival sweep */ }

@@ -6,15 +6,16 @@ import { useEffect, useRef, useState } from 'react';
 // right-hand modifiers carry a trailing space so they have their own keys; only the left ones light up
 const ROWS: string[][] = [
   ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
-  ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
+  ['⇪', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
   ['⇧', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', '⇧ '],
   ['fn', '⌃', '⌥', '⌘', 'Space', '⌘ ', '⌥ '],
 ];
 const SHORTCUTS: { keys: string[]; title: string; text: string }[] = [
   { keys: ['⌘'], title: 'Hold ⌘ while dragging', text: 'The file dial, under the file.' },
-  { keys: ['⌥', '⌘', 'Space'], title: '⌥⌘Space', text: 'The launcher, from the keyboard.' },
+  { keys: ['⇪', 'D'], title: '✦D', text: 'The launcher dial: hold Caps Lock, press D.' },
+  { keys: ['⇪', 'V'], title: '✦V', text: 'Clipboard History: everything you copied.' },
+  { keys: ['⇪', 'S'], title: '✦S', text: 'A new, empty shelf.' },
   { keys: ['⌥', '⌘', 'C'], title: '⌥⌘C', text: 'The file dial for what’s selected in Finder.' },
-  { keys: ['⌥', '⌘', 'S'], title: '⌥⌘S', text: 'A new, empty shelf.' },
 ];
 
 export default function Keyboard() {

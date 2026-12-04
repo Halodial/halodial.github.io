@@ -915,19 +915,12 @@ code { font: .88em var(--mono); padding: .12em .4em; border-radius: 6px; backgro
 .man-keys div:first-child { border-top: 0; }
 .man-keys dt { color: var(--ink); font-weight: 600; }
 .man-keys dd { margin: 0; color: #CFCBC5; }
-/* real screenshots on a soft halo, like a desk under the window */
-.man-shot { margin: 8px 0 26px; }
-.man-frame {
-  position: relative; display: grid; place-items: center; padding: clamp(18px, 4vw, 44px); border-radius: 20px; overflow: hidden;
-  background: radial-gradient(60% 70% at 20% 20%, rgba(201, 182, 255, .28), transparent 70%),
-              radial-gradient(55% 60% at 85% 30%, rgba(127, 200, 255, .22), transparent 70%),
-              radial-gradient(60% 60% at 50% 100%, rgba(143, 227, 162, .18), transparent 70%), #151517;
-  border: 1px solid var(--line);
-}
-.man-frame img, .man-frame video { display: block; width: 100%; height: auto; border-radius: 12px; }
-.man-shot.narrow .man-frame img { width: auto; max-width: 100%; max-height: 640px; }
-.man-frame.video { padding: 0; }
-.man-frame.video video { border-radius: 0; }
+/* real screenshots, each already framed on its own backdrop: shown whole, edge to edge, rounded */
+.man-shot { margin: 8px 0 28px; }
+.man-frame { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #151517; line-height: 0; }
+.man-frame img, .man-frame video { display: block; width: 100%; height: auto; }
+.man-shot.narrow { max-width: 500px; margin-inline: auto; }
+.man-shot.narrow figcaption { text-align: center; }
 .man-shot figcaption { margin-top: 10px; color: var(--faint); font-size: 14px; }
 .man-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 56px; }
 .man-pager a { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 600; }
@@ -942,3 +935,16 @@ code { font: .88em var(--mono); padding: .12em .4em; border-radius: 6px; backgro
   .man-side a:not(.man-home) { display: inline-block; border: 0; padding: 2px 0; }
   .man-home { width: 100%; margin-bottom: 4px; }
 }
+
+/* ---------- home: your Mac (real screenshots) ---------- */
+.mac-show { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.mac-card { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: inherit; transition: border-color .2s, transform .2s; }
+.mac-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.mac-card.wide { grid-column: 1 / -1; }
+.mac-shot { display: block; line-height: 0; }
+.mac-shot img { width: 100%; height: auto; }
+.mac-card:not(.wide) .mac-shot { aspect-ratio: 4 / 4; overflow: hidden; }
+.mac-card:not(.wide) .mac-shot img { height: 100%; object-fit: cover; object-position: top; }
+.mac-text { padding: 18px 22px 22px; color: var(--muted); font-size: 15.5px; }
+.mac-text b { display: block; color: var(--ink); font-size: 18px; margin-bottom: 4px; }
+@media (max-width: 760px) { .mac-show { grid-template-columns: 1fr; } }

@@ -40,7 +40,7 @@ const ART: Record<string, React.ReactNode> = {
   ),
   'Your keys, your fingers': (
     <div className="art-keys">
-      <span className="keys-row"><kbd>⌥</kbd><kbd>⌘</kbd><kbd className="wide">Space</kbd></span>
+      <span className="keys-row"><kbd className="wide">⇪ Caps</kbd><kbd>D</kbd></span>
       <span className="taps"><i /><i /><i /><i /></span>
     </div>
   ),

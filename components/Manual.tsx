@@ -66,7 +66,7 @@ export default function Manual({ page }: { page: ManualPage }) {
   const i = MANUAL.indexOf(page), prev = MANUAL[i - 1], next = MANUAL[i + 1];
   return (
     <div className="manual wrap">
-      <nav className="man-side" aria-label="Manual">
+      <nav className="man-side" aria-label="Manual" data-lenis-prevent>
         <a className="man-home" href="/manual/">Manual</a>
         {GROUPS.map((g) => (
           <div key={g} className="man-group">
@@ -93,7 +93,7 @@ export default function Manual({ page }: { page: ManualPage }) {
           {next ? <a className="next" href={`/manual/${next.slug}/`}><span>Next</span>{next.title}</a> : <span />}
         </div>
       </article>
-      <aside className="man-toc" aria-label="On this page">
+      <aside className="man-toc" aria-label="On this page" data-lenis-prevent>
         <h2>On this page</h2>
         {page.sections.map((s) => <a key={s.id} href={`#${s.id}`}>{s.title}</a>)}
         <a className="man-help" href="/help/">Questions? See Help</a>

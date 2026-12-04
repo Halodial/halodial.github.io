@@ -19,7 +19,7 @@ export const MANUAL: ManualPage[] = [
   {
     slug: 'getting-started', group: 'Basics', title: 'Getting started',
     lede: 'Halodial lives in your menu bar. It puts a dial under your pointer for files and apps, and a control panel one click away for your Mac.',
-    hero: shot('settings-general', 1800, 1332, 'Halodial Settings, General page: a sidebar of pages and cards of switches'),
+    hero: shot('settings-general', 2578, 1468, 'Halodial Settings, General page: a sidebar of pages and cards of switches'),
     sections: [
       { id: 'install', title: 'Install', blocks: [
         { p: 'Download Halodial, open the disk image and drag Halodial to Applications. Open it from Applications; its icon appears in the menu bar.' },
@@ -33,7 +33,7 @@ export const MANUAL: ManualPage[] = [
           '**Drop files** on it to put them on a new shelf.',
           'While Claude Code works, a timer can sit beside the icon (AI tab › Options).',
         ] },
-        shot('panel-switches', 776, 1396, 'The control panel: Modes at the top, then switches grouped by Claude, Screen and more', 'The control panel opens under the menu bar icon.', true),
+        shot('panel-switches', 1262, 1578, 'The control panel: Modes at the top, then switches grouped by Claude, Screen and more', 'The control panel opens under the menu bar icon.', true),
       ] },
       { id: 'settings', title: 'Settings', blocks: [
         { p: 'Open Settings from the control panel’s gear, the right-click menu, or by opening Halodial again from Applications. Every change saves and applies at once.' },
@@ -41,8 +41,9 @@ export const MANUAL: ManualPage[] = [
           '**Search** at the top of the sidebar finds any setting by name.',
           '**‹ ›** go back and forward between pages, like a browser ({{⌘[}} and {{⌘]}}). The first button hides the sidebar.',
           '**ⓘ** opens the page of this manual for whatever you’re looking at.',
-          'While Settings is open, Halodial shows its icon in the Dock. Minimise sends Settings into that icon; click it to bring Settings back.',
+          'While Settings is open, Halodial shows its icon in the Dock; minimising sends Settings into it, and clicking the icon brings it back.',
         ] },
+        shot('settings-appearance', 2578, 1468, 'Settings, Appearance page: the real dial and shelf in Glass and Solid over the desktop picture', 'Appearance shows the real dial and shelf, in each look, over your own desktop picture.'),
       ] },
       { id: 'permissions', title: 'Permissions', blocks: [
         { p: 'Halodial asks for each permission only when you first use something that needs it.' },
@@ -59,7 +60,7 @@ export const MANUAL: ManualPage[] = [
   {
     slug: 'keyboard', group: 'Basics', title: 'Keyboard & Hyper key',
     lede: 'One key turns into ⌃⌥⇧⌘ at once, shown as ✦. Halodial’s shortcuts live there, so they never clash with other apps or macOS.',
-    hero: shot('settings-keyboard', 1800, 1332, 'Settings, Keyboard page: Hyper Key switch, the key it uses, and the dial, clipboard, capture and shelf shortcuts'),
+    hero: shot('settings-keyboard', 2578, 1468, 'Settings, Keyboard page: Hyper Key switch, the key it uses, and the dial, clipboard, capture and shelf shortcuts'),
     sections: [
       { id: 'hyper', title: 'The Hyper key', blocks: [
         { p: 'Turn it on in **Settings › Keyboard**. Hold the Hyper key and press a letter: Halodial sees ⌃⌥⇧⌘ plus that letter, written ✦ in Halodial.' },
@@ -88,7 +89,7 @@ export const MANUAL: ManualPage[] = [
   {
     slug: 'file-dial', group: 'Core features', title: 'File dial',
     lede: 'Drag a file, hold ⌘, and a dial opens under your pointer: convert, edit, share or file it without opening another app.',
-    hero: shot('filedial', 1000, 1000, 'The file dial for a photo: File, Convert, Edit and Share around a hub naming the file', 'The file dial for a photo. Each slot opens a ring of its own.', true),
+    hero: shot('filedial', 1360, 1700, 'The file dial for a photo: File, Convert, Edit and Share around a hub naming the file', 'The file dial for a photo. Each slot opens a ring of its own.', true),
     sections: [
       { id: 'open', title: 'Opening it', blocks: [
         { list: [
@@ -111,7 +112,7 @@ export const MANUAL: ManualPage[] = [
   {
     slug: 'launcher', group: 'Core features', title: 'Launcher dial',
     lede: 'The same dial without a file: volume, music, display, your switches, clipboard and apps, a flick away.',
-    hero: shot('dial', 1000, 1000, 'The launcher dial: Volume, Music, System, Display, Safari and Clipboard around the hub', 'The launcher. Slots with › open a ring of their own.', true),
+    hero: shot('dial', 1360, 1700, 'The launcher dial: Volume, Music, System, Display, Safari and Clipboard around the hub', 'The launcher. Slots with › open a ring of their own.', true),
     sections: [
       { id: 'open', title: 'Opening it', blocks: [
         { list: [
@@ -130,14 +131,14 @@ export const MANUAL: ManualPage[] = [
           '**Clipboard**: the last five things you copied, with pictures for images.',
           'Any app, folder or link you add.',
         ] },
-        shot('settings-launcher', 1800, 1332, 'Settings, Launcher page: the dial preview and the list of slots', 'Settings › Launcher: click a slot to change it, drag to reorder.'),
+        shot('settings-launcher', 2578, 1468, 'Settings, Launcher page: the dial preview and the list of slots', 'Settings › Launcher: click a slot to change it, drag to reorder.'),
       ] },
     ],
   },
   {
     slug: 'shelf', group: 'Core features', title: 'Shelf',
     lede: 'A small card that holds files while you get to where they’re going.',
-    hero: shot('shelf', 644, 684, 'A shelf holding three files: a photo, an icon and a PDF', 'A shelf with three files.', true),
+    hero: shot('shelf', 884, 1104, 'A shelf holding three files: a photo, an icon and a PDF', 'A shelf with three files.', true),
     sections: [
       { id: 'open', title: 'Opening a shelf', blocks: [
         { list: [
@@ -159,7 +160,7 @@ export const MANUAL: ManualPage[] = [
   {
     slug: 'capture', group: 'Core features', title: 'Capture',
     lede: 'Screenshots with a card that stays out of your way: copy, save, mark up, read the text or pin it on screen.',
-    hero: shot('card', 740, 724, 'The capture card after a screenshot: the picture, its size and app, and Copy, Save, Edit, Text and Pin', 'The card after a capture.', true),
+    hero: shot('card', 1000, 1250, 'The capture card after a screenshot: the picture, its size and app, and Copy, Save, Edit, Text and Pin', 'The card after a capture.', true),
     sections: [
       { id: 'take', title: 'Taking one', blocks: [
         { list: [
@@ -176,14 +177,14 @@ export const MANUAL: ManualPage[] = [
           '**Pin** keeps it floating on screen.',
           'Hold {{⌘}} on the card for the file dial: convert or share the capture straight away.',
         ] },
-        shot('settings-capture', 1800, 1332, 'Settings, Capture page: shortcut, save folder, format and what happens after a capture'),
+        shot('settings-capture', 2578, 1468, 'Settings, Capture page: shortcut, save folder, format and what happens after a capture'),
       ] },
     ],
   },
   {
     slug: 'clipboard', group: 'Core features', title: 'Clipboard History',
     lede: 'Everything you copy, searchable, with images and text shown in full.',
-    hero: shot('clipboard', 1720, 1120, 'Clipboard History: a search field, a list of copied items with their apps, and a preview with details', 'Clipboard History, opened with ✦V.'),
+    hero: shot('clipboard', 2056, 1284, 'Clipboard History: a search field, a list of copied items with their apps, and a preview with details', 'Clipboard History, opened with ✦V.'),
     sections: [
       { id: 'open', title: 'Opening it', blocks: [
         { p: 'Press {{✦V}} (or {{⌃⌘V}} without the Hyper key), or choose Clipboard History in the control panel’s Halodial tab. The launcher’s Clipboard slot holds the last five.' },
@@ -216,7 +217,7 @@ export const MANUAL: ManualPage[] = [
   {
     slug: 'control-panel', group: 'Your Mac', title: 'Control panel',
     lede: 'Modes and one-click switches for your Mac, plus live numbers for the system, network, disk and battery.',
-    hero: shot('panel-switches', 776, 1396, 'The Switches tab: four Modes, then Claude and Screen switches', 'Switches: Modes on top, then every switch by group.', true),
+    hero: shot('panel-switches', 1262, 1578, 'The Switches tab: four Modes, then Claude and Screen switches', 'Switches: Modes on top, then every switch by group.', true),
     sections: [
       { id: 'switches', title: 'Switches', blocks: [
         { p: 'Each switch flips one Mac setting: Dark Mode, Night Shift, True Tone, hide the Dock or menu bar, hide desktop icons (a still of your wallpaper covers them, nothing restarts), Do Not Disturb, mute sound or microphone, Wi-Fi, Bluetooth and more. Actions like Empty Trash, Lock Screen or Hide All Apps run once; Hide All Apps shows an Undo.' },
@@ -239,21 +240,21 @@ export const MANUAL: ManualPage[] = [
         { tip: 'A mode that starts by itself never moves the Dock or menu bar, and no mode restarts Finder or the Dock, so a call is never disturbed and minimised windows stay put.' },
       ] },
       { id: 'tabs', title: 'The other tabs', blocks: [
-        shot('panel-system', 776, 1418, 'The System tab: temperatures, CPU and GPU use, memory pressure', 'System: temperatures, CPU, GPU and memory, sampled only while you look.', true),
+        shot('panel-system', 1282, 1604, 'The System tab: temperatures, CPU and GPU use, memory pressure', 'System: temperatures, CPU, GPU and memory, sampled only while you look.', true),
         { list: [
           '**AI**: Claude and Codex usage. See [AI usage & Claude](/manual/ai/).',
           '**Controls**: app, Dock and mouse fixes. See [Controls](/manual/controls/).',
           '**Network**, **Disk** and **Power**: speeds and apps using the network, disk space, health and live activity, battery and what uses energy.',
           '**Halodial**: the right-click menu as cards.',
         ] },
-        shot('panel-halodial', 776, 1444, 'The Halodial tab: new shelf, recent shelves, launcher, capture, clipboard, music switches', undefined, true),
+        shot('panel-halodial', 1306, 1634, 'The Halodial tab: new shelf, recent shelves, launcher, capture, clipboard, music switches', undefined, true),
       ] },
     ],
   },
   {
     slug: 'ai', group: 'Your Mac', title: 'AI usage & Claude',
     lede: 'Your Claude plan’s limits, a timer for every Claude Code task, and alerts before you run out.',
-    hero: shot('panel-ai', 696, 1444, 'The AI tab: Claude session and week limits, running tasks, Codex limits, spending and a trend', 'The AI tab.', true),
+    hero: shot('panel-ai', 1306, 1634, 'The AI tab: Claude session and week limits, running tasks, Codex limits, spending and a trend', 'The AI tab.', true),
     sections: [
       { id: 'connect', title: 'Connecting Claude Code', blocks: [
         { p: 'Click **Connect Claude Code** in the AI tab. Halodial adds a status line and a few hooks to Claude Code’s settings (a copy of the old file is kept). Claude Code then tells Halodial its limits and when each task starts and stops. Halodial never reads your sign-in, and nothing leaves your Mac. Disconnect removes only Halodial’s parts.' },
@@ -280,7 +281,7 @@ export const MANUAL: ManualPage[] = [
   {
     slug: 'controls', group: 'Your Mac', title: 'Controls',
     lede: 'Small fixes for how macOS handles apps, the Dock and the mouse.',
-    hero: shot('panel-controls', 776, 664, 'The Controls tab: quit apps when their last window closes, Dock click hides, smooth scrolling', undefined, true),
+    hero: shot('panel-controls', 1040, 1300, 'The Controls tab: quit apps when their last window closes, Dock click hides, smooth scrolling', undefined, true),
     sections: [
       { id: 'quit', title: 'Quit apps when their last window closes', blocks: [
         { p: 'Close an app’s last window and Halodial quits it a few seconds later (it can still ask to save). Apps that run fine without windows, such as Finder, Music, Spotify, Mail and Messages, are on a list that never quits; add your own.' },
@@ -307,7 +308,7 @@ export const MANUAL: ManualPage[] = [
           '**Lyrics Full Screen**: synced lyrics that fill the screen.',
         ] },
         { video: '/music/lyrics-v3.mp4', poster: '/music/lyrics-v3.webp', caption: 'Lyrics, full screen.' },
-        shot('settings-music', 1800, 1332, 'Settings, Music page: backdrop style and options for how the music player reacts', 'Turn each place on in Settings › Music, or from the right-click menu.'),
+        shot('settings-music', 2578, 1468, 'Settings, Music page: backdrop style and options for how the music player reacts', 'Turn each place on in Settings › Music, or from the right-click menu.'),
       ] },
     ],
   },

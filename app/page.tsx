@@ -5,6 +5,7 @@ import EdgeSlide from '@/components/EdgeSlide';
 import CaptureShow from '@/components/CaptureShow';
 import MusicShow from '@/components/MusicShow';
 import Bento from '@/components/Bento';
+import MacShow from '@/components/MacShow';
 import SlotTour from '@/components/SlotTour';
 import PrivateRing from '@/components/PrivateRing';
 import CopyCommand from '@/components/CopyCommand';
@@ -53,6 +54,13 @@ export default function Home() {
         <div className="wrap">
           <SectionHead title="Your music, everywhere." soft="Spotify and Music." />
           <MusicShow />
+        </div>
+      </section>
+
+      <section id="mac" className="section">
+        <div className="wrap">
+          <SectionHead title="Your Mac, one click." soft="From the menu bar." href="/manual/control-panel/" link="How it works" />
+          <MacShow />
         </div>
       </section>
 
