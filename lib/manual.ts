@@ -89,7 +89,7 @@ export const MANUAL: ManualPage[] = [
   {
     slug: 'file-dial', group: 'Core features', title: 'File dial',
     lede: 'Drag a file, hold ⌘, and a dial opens under your pointer: convert, edit, share or file it without opening another app.',
-    hero: shot('filedial', 1360, 1700, 'The file dial for a photo: File, Convert, Edit and Share around a hub naming the file', 'The file dial for a photo. Each slot opens a ring of its own.', true),
+    hero: shot('filedial', 1728, 1080, 'The file dial for a photo: File, Convert, Edit and Share around a hub naming the file', 'The file dial for a photo. Each slot opens a ring of its own.'),
     sections: [
       { id: 'open', title: 'Opening it', blocks: [
         { list: [
@@ -112,7 +112,7 @@ export const MANUAL: ManualPage[] = [
   {
     slug: 'launcher', group: 'Core features', title: 'Launcher dial',
     lede: 'The same dial without a file: volume, music, display, your switches, clipboard and apps, a flick away.',
-    hero: shot('dial', 1360, 1700, 'The launcher dial: Volume, Music, System, Display, Safari and Clipboard around the hub', 'The launcher. Slots with › open a ring of their own.', true),
+    hero: shot('dial', 1728, 1080, 'The launcher dial: Volume, Music, System, Display, Safari and Clipboard around the hub', 'The launcher. Slots with › open a ring of their own.'),
     sections: [
       { id: 'open', title: 'Opening it', blocks: [
         { list: [
