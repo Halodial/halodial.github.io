@@ -8,7 +8,7 @@ import Logo from './Logo';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const LINKS: [string, string][] = [['/try/', 'Try it'], ['/formats/', 'Formats'], ['/recipes/', 'Recipes'], ['/help/', 'Help']];
+const LINKS: [string, string][] = [['/try/', 'Try it'], ['/formats/', 'Formats'], ['/recipes/', 'Recipes'], ['/manual/', 'Manual'], ['/help/', 'Help']];
 
 /** The floating nav. The logo's bright arc turns once round the dial as you scroll the page. */
 export default function Nav() {

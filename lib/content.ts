@@ -47,6 +47,7 @@ export const SEARCH: Find[] = [
   { title: 'Every format', hint: 'Page', href: '/formats/' },
   { title: 'Recipes', hint: 'Page', href: '/recipes/', words: 'chain steps' },
   { title: 'Help', hint: 'Page', href: '/help/', words: 'faq questions' },
+  { title: 'Manual', hint: 'Page', href: '/manual/', words: 'guide how docs documentation' },
   { title: "What's new", hint: 'Page', href: '/changelog/', words: 'changelog release notes version' },
   { title: 'Privacy', hint: 'Page', href: '/privacy/', words: 'data tracking upload' },
   { title: 'Download for Mac', hint: 'Install', href: '/#download', words: 'dmg homebrew curl install' },
