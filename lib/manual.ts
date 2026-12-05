@@ -357,6 +357,7 @@ export const MANUAL: ManualPage[] = [
     sections: [
       { id: 'switcher', title: 'Window switcher on ⌘Tab', blocks: [
         { p: 'Every window, not just every app. Hold {{⌘}} and press {{Tab}}; let go of {{⌘}} to switch. Two looks, in Settings › Windows & Dock › Style:' },
+        shot('switcher', 1980, 950, 'The window switcher in the Apps style: app icons in a glass bar with window counts, TextEdit chosen, its three windows as pictures below, and a row of key hints', 'Apps, then windows: ⌘Tab picks the app, ⌘` or the arrows pick its window. The key hints sit under the pictures.'),
         { list: [
           '**Stage**: a big picture of the window you’re on, every window in a strip below.',
           '**Apps, then windows**: app icons like macOS’s own ⌘Tab; under them, the chosen app’s windows as pictures.',
@@ -369,13 +370,14 @@ export const MANUAL: ManualPage[] = [
           ['{{Q}}', 'Quit its app.'],
           ['{{Esc}}', 'Cancel.'],
         ] },
-        { p: 'Keep {{⌘}} held for all of these; the pointer picks a window too. Windows on another Space or minimised show the last picture Halodial saw of them, marked as such. macOS’s own ⌘Tab comes back when the switcher is off or Halodial quits.' },
+        { p: 'Keep {{⌘}} held for all of these; the pointer picks a window too. Windows on another Space or minimised show the last picture Halodial saw of them, marked as such. Let go on a minimised window and it comes back and takes you there; one on another Space takes you to that Space. macOS’s own ⌘Tab comes back when the switcher is off or Halodial quits.' },
       ] },
       { id: 'dock', title: 'The Dock', blocks: [
         { list: [
           '**Dock previews**: rest the pointer on a running app’s Dock icon to see its windows. Click one to bring it forward; hover it to minimise or close.',
           '**Click the Dock icon to minimise**: click the front app’s icon and its windows minimise; click again to bring one back. Or **hide** the app instead, like {{⌘H}}.',
         ] },
+        shot('dock-preview', 1346, 603, 'A Dock preview: resting the pointer on TextEdit in the Dock shows a glass card with its three windows as pictures and their names', 'Rest the pointer on a Dock icon: its windows, live. Click one to bring it forward.', true),
       ] },
       { id: 'quit', title: 'Quit apps when their last window closes', blocks: [
         { p: 'Close an app’s last window and Halodial quits it a few seconds later (it can still ask to save). Apps that run fine without windows, such as Finder, Music, Spotify, Mail and Messages, are on a list that never quits; add your own.' },
