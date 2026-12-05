@@ -6,6 +6,17 @@ export const metadata: Metadata = { title: "What's new", description: 'Every Hal
 
 // Newest first. Matches the release notes on GitHub (Halodial/releases).
 const RELEASE_LIST: [version: string, date: string, items: string[]][] = [
+  ['1.4.0', '5 December 2026', [
+    'A control panel in the menu bar: click the icon for Modes, one-click switches and live System, Network, Disk and Power numbers. Right-click still opens the menu.',
+    'Modes (Recording, Call, Presentation, Deep Work and more) start in calls, Meet in a browser too, while recording, with an app, a display, a Wi-Fi network, at set times or from a shortcut, and put everything back when they end.',
+    'Clipboard History: press ✦V (or ⌃⌘V) to search everything you copied, with images and text in full. Pin, paste as plain text; your last five copies are in the dial.',
+    'Hyper key: Caps Lock becomes ⌃⌥⇧⌘. ✦D opens the dial, ✦V Clipboard History, ✦S a new shelf. Works alongside Raycast\'s Hyper Key.',
+    'Claude and Codex usage: session and week limits, a timer for every Claude Code task, and alerts at 80, 50, 20 and 5% left, at 70 and 90% context, when a task finishes or Claude needs you.',
+    'Stay awake with the lid closed, Keep Awake timers, and keep the Mac awake while Claude works.',
+    'Controls: quit apps when their last window closes, click the front app\'s Dock icon to hide it, smooth scrolling for mouse wheels.',
+    'New Settings: back and forward, a Keyboard page, the real dial and shelf in Appearance, and ⓘ buttons that open the new manual.',
+    'Fixed: a screenshot no longer brings Settings forward, the menu bar icon no longer hides behind the notch, and dial labels never break mid-word.',
+  ]],
   ['1.3.2', '1 December 2026', [
     'A livelier moving gradient behind your music that costs almost nothing to run. A new song\'s colours spread out from the artwork, and the gradient settles darker when you pause.',
     'Tuck the mini player like a tab: drag it past a side of the screen and it becomes a small arrow at the edge; click it to bring the player back.',
