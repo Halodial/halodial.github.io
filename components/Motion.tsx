@@ -109,13 +109,13 @@ export default function Motion() {
         if (!near) {  // a drop appears where the cursor was
           near = hit;
           root.classList.add('cursor-in-goo');
-          const r = hit.getBoundingClientRect();
-          gsap.set(p.dot, { x: e.clientX - r.left + PAD, y: e.clientY - r.top + PAD });
+          const r = hit.getBoundingClientRect(), z = r.width / (hit.offsetWidth || r.width) || 1;  // page scale on big monitors
+          gsap.set(p.dot, { x: (e.clientX - r.left) / z + PAD, y: (e.clientY - r.top) / z + PAD });
           gsap.to(p.dot, { scale: 1, duration: 0.35, ease: 'back.out(2)', overwrite: 'auto' });
         }
         gsap.to(hit, { x: gsap.utils.clamp(-MAX, MAX, dx * LEAN), y: gsap.utils.clamp(-MAX, MAX, dy * LEAN), duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
-        const r = hit.getBoundingClientRect();  // the drop lives in the button's layer, which moves with it
-        p.x(e.clientX - r.left + PAD); p.y(e.clientY - r.top + PAD);
+        const r = hit.getBoundingClientRect(), z = r.width / (hit.offsetWidth || r.width) || 1;  // the drop lives in the button's layer, which moves with it
+        p.x((e.clientX - r.left) / z + PAD); p.y((e.clientY - r.top) / z + PAD);
       };
       addEventListener('pointermove', onMove);
       document.addEventListener('pointerleave', leave);

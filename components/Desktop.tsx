@@ -80,7 +80,8 @@ export default function Desktop() {
   // pointer position as % of the desktop, and in px from its corner
   const where = (e: { clientX: number; clientY: number }) => {
     const r = desk.current!.getBoundingClientRect();
-    return { px: e.clientX - r.left, py: e.clientY - r.top, x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100, w: r.width, h: r.height };
+    const z = r.width / (desk.current!.offsetWidth || r.width) || 1;  // the page is scaled up on big monitors (--z): back to CSS pixels
+    return { px: (e.clientX - r.left) / z, py: (e.clientY - r.top) / z, x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100, w: r.width / z, h: r.height / z };
   };
   const over = (el: HTMLElement | null, e: { clientX: number; clientY: number }) => {
     if (!el) return false;

@@ -1,6 +1,7 @@
 /* Halodial. An eclipse: a black disc, a corona of light round it. The halo is the only colour on the page
    (lilac, sky, mint: the app's iridescent theme); everything else is void, warm white light and grey. */
 :root {
+  --z: 1;  /* page scale: 1 on a laptop, larger on big monitors (see the end of this file) */
   --void: #111111;
   --surface: #1A1A1A;
   --raised: #222222;
@@ -87,7 +88,7 @@ html.cursor-in-goo, html.cursor-in-goo * { cursor: none !important; }
 .hero-copy { max-width: 900px; margin: 0 auto; display: grid; justify-items: center; gap: 26px; }
 .hero-kicker { color: var(--muted); font-size: 15px; display: inline-flex; align-items: center; gap: 10px; }
 .hero-kicker::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid; border-image: none; border-color: var(--sky) var(--lilac) var(--mint) var(--mint); }
-h1 { font-size: clamp(40px, min(6.4vw, 9.6vh), 92px); line-height: 1.02; letter-spacing: -.05em; }
+h1 { font-size: clamp(40px, min(calc(6.4vw / var(--z)), calc(9.6vh / var(--z))), 92px); line-height: 1.02; letter-spacing: -.05em; }
 .hero .lede { font-size: clamp(17px, 1.5vw, 19px); }
 .meta { color: var(--faint); font-size: 14px; }
 .hero-copy > * { animation: rise 1s cubic-bezier(.2, .7, .2, 1) both; }
@@ -401,7 +402,7 @@ h1 { font-size: clamp(40px, min(6.4vw, 9.6vh), 92px); line-height: 1.02; letter-
 .bento li:hover .h-bar { transform: scaleX(1.06); }
 
 /* one dial, four slots: held still while scrolling turns the dial */
-.tour { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; min-height: 86vh; padding-block: 40px; }
+.tour { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; min-height: calc(86vh / var(--z)); padding-block: 40px; }
 .tour-dial { display: grid; place-items: center; }
 .tour-dial .dial { width: min(480px, 100%); overflow: visible; filter: drop-shadow(0 40px 70px rgba(0, 0, 0, .55)); }
 .tour-dial .marker path { transition: none; }
@@ -463,7 +464,7 @@ h1 { font-size: clamp(40px, min(6.4vw, 9.6vh), 92px); line-height: 1.02; letter-
 .veil .logo { opacity: .9; }
 
 /* 404 */
-.lost { min-height: 100vh; overflow: clip; display: grid; align-items: center; padding-block: calc(110px + env(safe-area-inset-top, 0px)) 80px; }
+.lost { min-height: calc(100vh / var(--z)); overflow: clip; display: grid; align-items: center; padding-block: calc(110px + env(safe-area-inset-top, 0px)) 80px; }
 .lost-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
 .lost-copy { display: grid; gap: 24px; }
 .lost-links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -594,7 +595,7 @@ h1 { font-size: clamp(40px, min(6.4vw, 9.6vh), 92px); line-height: 1.02; letter-
 .note { margin-top: 24px; color: var(--faint); font-size: 14.5px; max-width: 80ch; }
 
 /* privacy: the ring closes round the line */
-.ring { position: relative; width: min(820px, 100%, 94vh); aspect-ratio: 1; margin: 0 auto; display: grid; place-items: center; }
+.ring { position: relative; width: min(820px, 100%, calc(94vh / var(--z))); aspect-ratio: 1; margin: 0 auto; display: grid; place-items: center; }
 .ring > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .ring-arc { filter: drop-shadow(0 0 6px rgba(127, 200, 255, .6)); }
 .ring-copy { position: relative; text-align: center; display: grid; justify-items: center; gap: 24px; max-width: 620px; padding: 0 24px; }
@@ -887,7 +888,7 @@ code { font: .88em var(--mono); padding: .12em .4em; border-radius: 6px; backgro
   display: grid; grid-template-columns: 220px minmax(0, 1fr) 200px; gap: 56px;
   padding-top: calc(130px + env(safe-area-inset-top, 0px)); padding-bottom: 120px; max-width: 1360px;
 }
-.man-side, .man-toc { position: sticky; top: 110px; align-self: start; max-height: calc(100vh - 130px); overflow: auto; font-size: 14.5px; }
+.man-side, .man-toc { position: sticky; top: 110px; align-self: start; max-height: calc(100vh / var(--z) - 130px); overflow: auto; font-size: 14.5px; }
 .man-home { display: block; margin-bottom: 18px; color: var(--ink); font-weight: 700; text-decoration: none; }
 .man-group { margin-bottom: 22px; }
 .man-group h2, .man-toc h2 { font: 700 13px/1 var(--body); color: var(--ink); margin-bottom: 10px; letter-spacing: 0; }
@@ -948,3 +949,13 @@ code { font: .88em var(--mono); padding: .12em .4em; border-radius: 6px; backgro
 .mac-text { padding: 18px 22px 22px; color: var(--muted); font-size: 15.5px; }
 .mac-text b { display: block; color: var(--ink); font-size: 18px; margin-bottom: 4px; }
 @media (max-width: 760px) { .mac-show { grid-template-columns: 1fr; } }
+
+/* ---------- big monitors: the laptop layout, scaled up, instead of a small column in the middle ----------
+   Scaled: the nav, the page and the footer (and the search box). Not scaled: full-screen overlays that follow the
+   pointer (cursor, site dial, page sweep), so their pointer maths stays exact. Viewport heights inside the scaled page
+   are divided by --z above. */
+main, .nav, .footer, .search-box, .try-float { zoom: var(--z); }
+@media (min-width: 1680px) { :root { --z: 1.12; } }
+@media (min-width: 1900px) { :root { --z: 1.25; } }
+@media (min-width: 2200px) { :root { --z: 1.42; } }
+@media (min-width: 2500px) { :root { --z: 1.6; } }
