@@ -7,13 +7,16 @@ export const metadata: Metadata = { title: "What's new", description: 'Every Hal
 // Newest first. Matches the release notes on GitHub (Halodial/releases).
 const RELEASE_LIST: [version: string, date: string, items: string[]][] = [
   ['1.5.0', '6 December 2026', [
-    'A window switcher on ⌘Tab: every window, not just every app. Pick Stage (one big picture over a strip) or Apps, then windows (app icons with the chosen app\'s windows under them). While ⌘ is held, W closes a window, M minimises it, Q quits its app.',
+    'A window switcher on ⌘Tab: every window, not just every app. Pick Stage (one big picture over a strip) or Apps, then windows (app icons with the chosen app\'s windows under them). While ⌘ is held, W closes a window, M minimises it, Q quits its app, F searches by name. The most recent window comes first, minimised ones too, and picking a minimised window brings it back.',
     'Dock previews: rest on a Dock icon to see the app\'s windows, click one, or minimise and close them from there. Click the front app\'s Dock icon to minimise it.',
     'Cut and paste in Finder: ⌘X, then ⌘V in another folder moves the files.',
     'Screen recording: press R on the capture screen, pick an area, a window or the whole screen, with your Mac\'s sound and your microphone. A card to Copy, Save, Edit or Transcribe what was said; a timer, the last area remembered, mouse clicks shown, and a folder of its own.',
     'A video editor: trim or cut out the middle, split into parts, join clips, crop, speed, turn, a title and captions from the speech, saved as MP4, MOV, GIF or WebM under a file size you pick.',
     'Pictures save at a file size you pick too, in the capture editor and the image editor, with how big the file will be.',
+    'Scrolling capture: press S on the capture screen and drag over a page or chat; Halodial scrolls it and joins the pictures into one.',
+    'Captions from the speech save as an .srt file for YouTube or another editor.',
     'Unlock a password-protected PDF from the dial.',
+    'Long names scroll in the switcher and Dock previews instead of being cut. Halodial uses less of your Mac while idle (the click sound and the Dock watch sleep when not needed), and turns window pictures off by itself if macOS\'s window server ever restarts while it runs.',
     'The capture screen: a smooth Screenshot / Record switch, every key listed above the bar, and no more lag while picking an area.',
     'Settings: a Finder-style sidebar, separate Screenshots and Screen Recording pages, a Clipboard page (how much to keep, apps to ignore) and Windows & Dock. The control panel and Clipboard History share Settings\' darker glass.',
   ]],
