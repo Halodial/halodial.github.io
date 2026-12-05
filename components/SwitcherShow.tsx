@@ -1,37 +1,23 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 
-/* Home: the ⌘Tab window switcher ("Apps, then windows"), with sample apps and windows drawn in CSS (no real
-   screenshots: the switcher shows people's own windows). It steps through apps and windows by itself; hover or
-   click a desktop to drive it with Tab / ` / arrows. */
+/* Home: the ⌘Tab window switcher ("Apps, then windows") with real macOS app icons and real window pictures,
+   taken from Halodial's switcher-style captures of sample documents (public/switcher). Apps with no window show
+   their icon, as the switcher does. It steps through apps and windows by itself; hover or click the desktop to
+   drive it with Tab / ` / arrows. */
 
-type Win = { title: string; look: 'code' | 'web' | 'doc' | 'music' | 'term' | 'mail' | 'files' };
-type App = { name: string; glyph: string; bg: string; ink?: string; wins: Win[] };
+type Win = { title: string; img: string; w: number; h: number };
+type App = { name: string; icon: string; wins: Win[] };
 
+const shot = (title: string, img: string, w = 760, h = 475): Win => ({ title, img: `/switcher/win-${img}.webp`, w, h });
 const APPS: App[] = [
-  { name: 'Browser', glyph: '◎', bg: '#3E7BFA', wins: [{ title: 'Release notes', look: 'web' }, { title: 'Docs: getting started', look: 'web' }] },
-  { name: 'Code', glyph: '‹›', bg: '#1F6FEB', wins: [{ title: 'app.swift', look: 'code' }, { title: 'README.md', look: 'code' }, { title: 'tests.swift', look: 'code' }] },
-  { name: 'Notes', glyph: '✎', bg: '#F5C451', ink: '#3B2B00', wins: [{ title: 'Trip packing list', look: 'doc' }] },
-  { name: 'Music', glyph: '♪', bg: '#FA586A', wins: [{ title: 'Now playing', look: 'music' }] },
-  { name: 'Terminal', glyph: '$', bg: '#26292E', wins: [{ title: 'build — zsh', look: 'term' }, { title: 'server — zsh', look: 'term' }] },
-  { name: 'Mail', glyph: '✉', bg: '#2F9BF7', wins: [{ title: 'Inbox', look: 'mail' }] },
-  { name: 'Files', glyph: '▤', bg: '#56A8F5', wins: [{ title: 'Downloads', look: 'files' }] },
+  { name: 'TextEdit', icon: 'textedit', wins: [shot('Trip plan.txt', 'trip-plan'), shot('Groceries.txt', 'groceries'), shot('Reading notes.txt', 'reading-notes')] },
+  { name: 'Terminal', icon: 'terminal', wins: [shot('calendar', 'calendar', 760, 477), shot('notes', 'notes-folder', 760, 477)] },
+  { name: 'Preview', icon: 'preview', wins: [shot('Wallpaper.jpg', 'wallpaper', 760, 484)] },
+  { name: 'Calculator', icon: 'calculator', wins: [shot('Calculator', 'calculator', 428, 760)] },
+  { name: 'Safari', icon: 'safari', wins: [] },
+  { name: 'Finder', icon: 'finder', wins: [] },
 ];
-
-const lines = (ws: number[], colour: string) =>
-  ws.map((w, i) => <i key={i} style={{ width: `${w}%`, background: colour }} />);
-
-function Picture({ look }: { look: Win['look'] }) {
-  switch (look) {
-    case 'code': return <div className="sw-pic code"><aside />{<div>{lines([46, 70, 34, 80, 58, 40, 66], '#7AA2F7')}</div>}</div>;
-    case 'term': return <div className="sw-pic term"><div>{lines([62, 40, 78, 30, 55], '#8FE3A2')}</div></div>;
-    case 'web': return <div className="sw-pic web"><header /><b /><div>{lines([60, 44, 52], '#C9CED6')}</div></div>;
-    case 'doc': return <div className="sw-pic doc"><b /><div>{lines([90, 82, 86, 40, 74], '#D6D2C8')}</div></div>;
-    case 'music': return <div className="sw-pic music"><b /><div>{lines([80, 55, 65], '#3A3A3A')}</div></div>;
-    case 'mail': return <div className="sw-pic mail"><aside />{<div>{lines([88, 70, 92, 64, 80], '#C9CED6')}</div>}</div>;
-    case 'files': return <div className="sw-pic files"><aside /><div className="grid">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</div></div>;
-  }
-}
 
 export default function SwitcherShow() {
   const [app, setApp] = useState(1);
@@ -44,7 +30,7 @@ export default function SwitcherShow() {
     if (!auto || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setInterval(() => {
       setWin((w) => {
-        if (w + 1 < APPS[app].wins.length) return w + 1;
+        if (w + 1 < APPS[app].wins.length) return w + 1;  // (an app with no window just moves on)
         setApp((a) => (a + 1) % APPS.length);
         return 0;
       });
@@ -53,7 +39,7 @@ export default function SwitcherShow() {
   }, [auto, app]);
 
   const moveApp = (by: number) => { setApp((a) => (a + by + APPS.length) % APPS.length); setWin(0); };
-  const moveWin = (by: number) => setWin((w) => (w + by + APPS[app].wins.length) % APPS[app].wins.length);
+  const moveWin = (by: number) => { const n = APPS[app].wins.length; if (n) setWin((w) => (w + by + n) % n); };
 
   const onKey = (e: React.KeyboardEvent) => {
     const k = e.key;
@@ -72,7 +58,7 @@ export default function SwitcherShow() {
           {APPS.map((p, i) => (
             <span key={p.name} role="option" aria-selected={i === app} className={i === app ? 'on' : ''}
                   onMouseEnter={() => { setAuto(false); setApp(i); setWin(0); }}>
-              <span className="sw-icon" style={{ background: p.bg, color: p.ink ?? '#fff' }}>{p.glyph}</span>
+              <img className="sw-icon" src={`/switcher/icon-${p.icon}.webp`} alt={p.name} width={44} height={44} draggable={false} />
               {p.wins.length > 1 && <em>{p.wins.length}</em>}
             </span>
           ))}
@@ -81,14 +67,21 @@ export default function SwitcherShow() {
         <div className="sw-wins">
           {a.wins.map((w, i) => (
             <figure key={w.title} className={i === win ? 'on' : ''} onMouseEnter={() => { setAuto(false); setWin(i); }}>
-              <div className="sw-frame"><span className="sw-dots"><i /><i /><i /></span><Picture look={w.look} /></div>
+              <div className="sw-frame"><img src={w.img} alt={`${a.name} window: ${w.title}`} width={w.w} height={w.h} draggable={false} /></div>
               <figcaption>{w.title}</figcaption>
             </figure>
           ))}
+          {a.wins.length === 0 && (
+            <figure className="on empty">
+              <div className="sw-frame"><img className="sw-none" src={`/switcher/icon-${a.icon}.webp`} alt="" width={64} height={64} /></div>
+              <figcaption>No open window</figcaption>
+            </figure>
+          )}
         </div>
         <div className="sw-keys" aria-hidden="true">
           <span><kbd>Tab</kbd><kbd>←</kbd><kbd>→</kbd>App</span>
           <span><kbd>`</kbd><kbd>↑</kbd><kbd>↓</kbd>Window</span>
+          <span><kbd>F</kbd>Search</span>
           <span><kbd>W</kbd>Close it</span>
           <span><kbd>M</kbd>Minimise</span>
           <span><kbd>Q</kbd>Quit app</span>
@@ -97,6 +90,7 @@ export default function SwitcherShow() {
       <ul className="sw-points">
         <li><b>Every window on ⌘Tab.</b> Not just every app: pick the exact window, see it before you switch.</li>
         <li><b>Close, minimise or quit</b> without letting go of ⌘.</li>
+        <li><b>Type to find.</b> Press F and type an app or window name.</li>
         <li><b>Dock previews.</b> Rest on a Dock icon to see its windows; click one, or close it from there.</li>
         <li><b>Cut and paste in Finder.</b> ⌘X, then ⌘V moves the files.</li>
       </ul>
