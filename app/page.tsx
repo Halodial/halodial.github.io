@@ -3,6 +3,7 @@ import TryCard from '@/components/TryCard';
 import SectionHead from '@/components/SectionHead';
 import EdgeSlide from '@/components/EdgeSlide';
 import CaptureShow from '@/components/CaptureShow';
+import SwitcherShow from '@/components/SwitcherShow';
 import MusicShow from '@/components/MusicShow';
 import Bento from '@/components/Bento';
 import MacShow from '@/components/MacShow';
@@ -45,8 +46,15 @@ export default function Home() {
 
       <section id="capture" className="section">
         <div className="wrap">
-          <SectionHead title="Capture anything." soft="Then point at what matters." />
+          <SectionHead title="Capture anything." soft="Pictures and recordings." href="/manual/recording/" link="Recording" />
           <CaptureShow />
+        </div>
+      </section>
+
+      <section id="windows" className="section">
+        <div className="wrap">
+          <SectionHead title="Every window, one key." soft="⌘Tab, the Dock and Finder." href="/manual/controls/" link="How it works" />
+          <SwitcherShow />
         </div>
       </section>
 

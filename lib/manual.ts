@@ -101,7 +101,7 @@ export const MANUAL: ManualPage[] = [
         { list: [
           '**File**: copy, move, AirDrop, copy the path, open in Terminal or in another app.',
           '**Convert**: every format the files can become, for example JPG, PNG, HEIC, WebP, AVIF or PDF for images. See [all formats](/formats/).',
-          '**Edit**: compress, crop, resize, rotate, remove metadata, make a PDF, trim video and audio.',
+          '**Edit**: compress, crop, resize, rotate, remove metadata, make a PDF, edit video, trim audio, and **Unlock** a password-protected PDF (it asks for the password and saves a copy without it).',
           '**Share**: the Mac’s share options and your recipes.',
         ] },
         { p: 'Move toward a slot and drop the file there, or rest on a slot with › for a moment and its options fill the ring. The hub goes back a level. With the keyboard: arrows move, {{↑}} opens, {{↩}} runs, {{Esc}} closes.' },
@@ -158,26 +158,79 @@ export const MANUAL: ManualPage[] = [
     ],
   },
   {
-    slug: 'capture', group: 'Core features', title: 'Capture',
+    slug: 'capture', group: 'Core features', title: 'Screenshots',
     lede: 'Screenshots with a card that stays out of your way: copy, save, mark up, read the text or pin it on screen.',
     hero: shot('card', 1000, 1250, 'The capture card after a screenshot: the picture, its size and app, and Copy, Save, Edit, Text and Pin', 'The card after a capture.', true),
     sections: [
       { id: 'take', title: 'Taking one', blocks: [
         { list: [
-          'Press {{⇧⌘2}}, then drag over an area or click a window. A loupe beside the pointer helps you line it up.',
-          'Or hold {{⌥}} and tap the trackpad with three fingers.',
+          'Press {{⇧⌘2}}, then drag over an area, click a window, or press {{Space}} for the whole screen. A magnifier beside the pointer shows the pixels and their colour.',
+          'Or hold {{⌥}} and tap the trackpad with three fingers: the whole screen under the pointer, at once.',
+          'The bar at the bottom switches between **Screenshot** and **Record** (or press {{R}}); the row above it lists every key.',
+        ] },
+        { keys: [
+          ['{{Tab}}', 'Copy the colour under the pointer as a hex code.'],
+          ['{{←}} {{→}} {{↑}} {{↓}}', 'Nudge the pointer one point; with {{⇧}}, ten.'],
+          ['{{Space}}', 'The whole screen.'],
+          ['{{R}}', 'Switch to recording. See [Screen recording](/manual/recording/).'],
+          ['{{Esc}}', 'Cancel.'],
         ] },
         { tip: 'Capture needs Screen Recording: System Settings › Privacy & Security › Screen Recording, turn on Halodial, then reopen it.' },
       ] },
       { id: 'card', title: 'The card', blocks: [
         { list: [
-          '**Copy** and **Save** (to the folder in Settings › Capture, sorted by app or date if you like).',
-          '**Edit** opens the markup editor: arrows, boxes, pen, text, numbered callouts, crop and a backdrop.',
+          '**Copy** and **Save** (to the folder in Settings › Screenshots, sorted by app or date if you like).',
+          '**Edit** opens the markup editor: arrows, boxes, pen, text, numbered callouts, crop and a backdrop. The menu beside its Save picks the format (PNG, JPEG, HEIC, TIFF) and a file size (full quality, or under 2 MB, 1 MB, 500 KB or 200 KB), and shows how big the file will be.',
           '**Text** copies the words in the picture.',
           '**Pin** keeps it floating on screen.',
           'Hold {{⌘}} on the card for the file dial: convert or share the capture straight away.',
         ] },
-        shot('settings-capture', 2578, 1468, 'Settings, Capture page: shortcut, save folder, format and what happens after a capture'),
+        shot('settings-capture', 1800, 1332, 'Settings, Screenshots page: the shortcut, the three-finger tap, and what happens after a capture'),
+      ] },
+    ],
+  },
+  {
+    slug: 'recording', group: 'Core features', title: 'Screen recording',
+    lede: 'Record an area, a window or the whole screen, with your voice, then trim, crop, caption and send it.',
+    hero: shot('recording-card', 720, 696, 'The recording card: the video playing, its length, and Copy, Save, Edit and Transcribe', 'The card after a recording.', true),
+    sections: [
+      { id: 'record', title: 'Recording', blocks: [
+        { list: [
+          'Press {{⇧⌘2}}, then {{R}} (or click **Record** in the bar). Drag an area, click a window, or press {{Space}} for the whole screen.',
+          'Or choose **Record Screen…** in the menu, the launcher’s Capture ring or the control panel’s Halodial tab.',
+          'A small pill counts the time. Click **Stop**, or press {{⇧⌘2}} again. The pill never shows in the video.',
+          'With **Remember the last area** on, last time’s area is waiting: press {{↩}} or click inside it to record it again.',
+        ] },
+      ] },
+      { id: 'card', title: 'The card', blocks: [
+        { p: 'When you stop, the recording plays on a card, silently and on a loop. It isn’t saved until you press **Save**; close the card without saving and an Undo still saves it.' },
+        { list: [
+          '**Copy** puts the video file on the clipboard, ready to paste into Messages, Mail or a chat.',
+          '**Save** moves it to your recordings folder (the Desktop at first).',
+          '**Edit** saves it and opens the video editor.',
+          '**Transcribe** copies what was said as text, worked out on your Mac when macOS has the language.',
+        ] },
+      ] },
+      { id: 'editor', title: 'The video editor', blocks: [
+        { p: 'Drag the two handles on the strip of frames to choose the part you want; press {{Space}} to play it. Then use the tabs:' },
+        { list: [
+          '**Basics**: **Keep** the selection, or **Cut out** to remove it and join what’s either side. Speed from 0.5× to 2×, turn left or right, sound on or off.',
+          '**Crop**: drag the frame or its corners, or pick 16:9, 9:16, 1:1 or 4:5.',
+          '**Text**: a title at the top, middle or bottom, for the whole video or the first 3 seconds, and **captions from the speech**.',
+          '**Split & Join**: **Split at playhead** as many times as you like to save one file per part, or add other clips before or after this one to save them as one video.',
+        ] },
+        shot('video-editor', 1680, 1344, 'The video editor: the video with a title, a strip of frames with two handles, the Text tab, and Save as MP4 at full quality', 'The Text tab: a title at the bottom of the picture.'),
+        { p: '**Save as** MP4, MOV, GIF or WebM, at full quality or under a file size you pick (50, 25, 10, 8 or 5 MB). The editor shows the file’s size now and about what it will save. New files go next to the original, which isn’t changed.' },
+      ] },
+      { id: 'settings', title: 'Settings › Screen Recording', blocks: [
+        { list: [
+          '**Save to**: Desktop, Documents, Movies or any folder. **Then open in** QuickTime Player or Mail.',
+          '**Timer**: count down 5 or 10 seconds after you pick, before recording starts.',
+          '**The Mac’s sound** and **Microphone** (your Mac’s default microphone at first, or pick one). macOS asks for the microphone once.',
+          '**Show the pointer**, **Show mouse clicks**, and **30 or 60 fps**.',
+        ] },
+        shot('settings-recording', 1800, 1332, 'Settings, Screen Recording page: save to, then open in, timer, remember the last area, sound, microphone, pointer, clicks and frame rate'),
+        { tip: 'Recordings need macOS 15 or later.' },
       ] },
     ],
   },
@@ -207,10 +260,18 @@ export const MANUAL: ManualPage[] = [
       ] },
       { id: 'privacy', title: 'Privacy', blocks: [
         { list: [
-          'History is kept in memory only, up to 150 items, and is gone when Halodial quits. Pinned items are saved on your Mac.',
+          'History is kept in memory only and is gone when Halodial quits. Pinned items are saved on your Mac.',
           'Anything a password manager marks as concealed or temporary is never kept.',
           'Clear All in the window removes everything except pins.',
         ] },
+      ] },
+      { id: 'settings', title: 'Settings › Clipboard', blocks: [
+        { list: [
+          'The shortcut, and how many items to keep: 50, 150 (at first) or 500.',
+          '**Never keep copies from**: add apps whose copies Halodial should ignore, such as a banking app.',
+          '**Clear history**: everything except pins.',
+        ] },
+        shot('settings-clipboard', 1800, 1332, 'Settings, Clipboard page: shortcut, how many items to keep, clear history, and apps whose copies are never kept'),
       ] },
     ],
   },
@@ -254,7 +315,7 @@ export const MANUAL: ManualPage[] = [
         shot('panel-system', 1282, 1604, 'The System tab: temperatures, CPU and GPU use, memory pressure', 'System: temperatures, CPU, GPU and memory, sampled only while you look.', true),
         { list: [
           '**AI**: Claude and Codex usage. See [AI usage & Claude](/manual/ai/).',
-          '**Controls**: app, Dock and mouse fixes. See [Controls](/manual/controls/).',
+          '**Controls**: the window switcher, Dock previews and clicks, Finder cut and paste, quit on close, smooth scrolling. See [Windows & Dock](/manual/controls/).',
           '**Network**, **Disk** and **Power**: speeds and apps using the network, disk space, health and live activity, battery and what uses energy.',
           '**Halodial**: the right-click menu as cards.',
         ] },
@@ -290,18 +351,41 @@ export const MANUAL: ManualPage[] = [
     ],
   },
   {
-    slug: 'controls', group: 'Your Mac', title: 'Controls',
-    lede: 'Small fixes for how macOS handles apps, the Dock and the mouse.',
-    hero: shot('panel-controls', 1040, 1300, 'The Controls tab: quit apps when their last window closes, Dock click hides, smooth scrolling', undefined, true),
+    slug: 'controls', group: 'Your Mac', title: 'Windows & Dock',
+    lede: 'Every window on ⌘Tab, previews on the Dock, Finder cut and paste, and small fixes for apps and the mouse.',
+    hero: shot('settings-windows', 1800, 1332, 'Settings, Windows & Dock page: window switcher and its style, Dock preview, quit on close with the apps that stay open', 'Settings › Windows & Dock. The same switches are in the control panel’s Controls tab.'),
     sections: [
+      { id: 'switcher', title: 'Window switcher on ⌘Tab', blocks: [
+        { p: 'Every window, not just every app. Hold {{⌘}} and press {{Tab}}; let go of {{⌘}} to switch. Two looks, in Settings › Windows & Dock › Style:' },
+        { list: [
+          '**Stage**: a big picture of the window you’re on, every window in a strip below.',
+          '**Apps, then windows**: app icons like macOS’s own ⌘Tab; under them, the chosen app’s windows as pictures.',
+        ] },
+        { keys: [
+          ['{{Tab}} {{←}} {{→}}', 'Next or previous app (Stage: window).'],
+          ['{{`}} {{↑}} {{↓}}', 'The app’s other windows.'],
+          ['{{W}}', 'Close the highlighted window. The switcher stays open on the rest.'],
+          ['{{M}}', 'Minimise it.'],
+          ['{{Q}}', 'Quit its app.'],
+          ['{{Esc}}', 'Cancel.'],
+        ] },
+        { p: 'Keep {{⌘}} held for all of these; the pointer picks a window too. Windows on another Space or minimised show the last picture Halodial saw of them, marked as such. macOS’s own ⌘Tab comes back when the switcher is off or Halodial quits.' },
+      ] },
+      { id: 'dock', title: 'The Dock', blocks: [
+        { list: [
+          '**Dock previews**: rest the pointer on a running app’s Dock icon to see its windows. Click one to bring it forward; hover it to minimise or close.',
+          '**Click the Dock icon to minimise**: click the front app’s icon and its windows minimise; click again to bring one back. Or **hide** the app instead, like {{⌘H}}.',
+        ] },
+      ] },
       { id: 'quit', title: 'Quit apps when their last window closes', blocks: [
         { p: 'Close an app’s last window and Halodial quits it a few seconds later (it can still ask to save). Apps that run fine without windows, such as Finder, Music, Spotify, Mail and Messages, are on a list that never quits; add your own.' },
       ] },
-      { id: 'dock', title: 'Click the front app’s Dock icon to hide it', blocks: [
-        { p: 'Click the Dock icon of the app you’re using and it hides, the way Windows minimises. Needs Accessibility.' },
+      { id: 'files', title: 'Cut and paste in Finder', blocks: [
+        { p: 'Select files and press {{⌘X}}: a card shows what’s being moved. Press {{⌘V}} in another folder and they move there, with Finder’s own undo. Renaming and search keep normal cut and paste.' },
       ] },
       { id: 'scroll', title: 'Smooth scrolling for mouse wheels', blocks: [
-        { p: 'Each wheel notch becomes a short glide instead of a jump; set the distance with the slider. Trackpads and the Magic Mouse are already smooth and aren’t changed. Needs Accessibility.' },
+        { p: 'Each wheel notch becomes a short glide instead of a jump; set the distance with the slider. Trackpads and the Magic Mouse are already smooth and aren’t changed.' },
+        { tip: 'Everything on this page needs Accessibility; window pictures also need Screen Recording. Turn each one on in Settings › Windows & Dock or the control panel’s Controls tab. If you use another app for the same thing (Dock previews, cut and paste), turn one of them off.' },
       ] },
     ],
   },

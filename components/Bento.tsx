@@ -25,7 +25,7 @@ const ART: Record<string, React.ReactNode> = {
       <span className="crop-ratios"><b>1:1</b><span>4:5</span><span>16:9</span></span>
     </div>
   ),
-  'Trim to the frame': (
+  'A video editor': (
     <div className="art-trim">
       <span className="trim-strip">{Array.from({ length: 7 }, (_, i) => <i key={i} />)}<span className="trim-sel" /></span>
       <span className="trim-time">0:04 to 0:12</span>
@@ -64,7 +64,7 @@ const ART: Record<string, React.ReactNode> = {
 
 const ORDER: [title: string, wide: boolean][] = [
   ['Undo, every time', true], ['Recipes', true],
-  ['An editor when you need one', false], ['Trim to the frame', false], ['Quality you choose', false], ['Your keys, your fingers', false],
+  ['An editor when you need one', false], ['A video editor', false], ['Quality you choose', false], ['Your keys, your fingers', false],
   ['Glass or Solid', true], ['Learns your habits', true],
 ];
 

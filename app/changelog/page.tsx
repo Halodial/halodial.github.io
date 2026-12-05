@@ -6,6 +6,17 @@ export const metadata: Metadata = { title: "What's new", description: 'Every Hal
 
 // Newest first. Matches the release notes on GitHub (Halodial/releases).
 const RELEASE_LIST: [version: string, date: string, items: string[]][] = [
+  ['1.5.0', '6 December 2026', [
+    'A window switcher on ⌘Tab: every window, not just every app. Pick Stage (one big picture over a strip) or Apps, then windows (app icons with the chosen app\'s windows under them). While ⌘ is held, W closes a window, M minimises it, Q quits its app.',
+    'Dock previews: rest on a Dock icon to see the app\'s windows, click one, or minimise and close them from there. Click the front app\'s Dock icon to minimise it.',
+    'Cut and paste in Finder: ⌘X, then ⌘V in another folder moves the files.',
+    'Screen recording: press R on the capture screen, pick an area, a window or the whole screen, with your Mac\'s sound and your microphone. A card to Copy, Save, Edit or Transcribe what was said; a timer, the last area remembered, mouse clicks shown, and a folder of its own.',
+    'A video editor: trim or cut out the middle, split into parts, join clips, crop, speed, turn, a title and captions from the speech, saved as MP4, MOV, GIF or WebM under a file size you pick.',
+    'Pictures save at a file size you pick too, in the capture editor and the image editor, with how big the file will be.',
+    'Unlock a password-protected PDF from the dial.',
+    'The capture screen: a smooth Screenshot / Record switch, every key listed above the bar, and no more lag while picking an area.',
+    'Settings: a Finder-style sidebar, separate Screenshots and Screen Recording pages, a Clipboard page (how much to keep, apps to ignore) and Windows & Dock. The control panel and Clipboard History share Settings\' darker glass.',
+  ]],
   ['1.4.1', '5 December 2026', [
     'A new welcome walks you through each permission, one page at a time: what it unlocks, an Allow button, and a tick once it\'s allowed. Skip any you don\'t need.',
     'Hyper key on by default: hold Caps Lock and press D for the dial, V for Clipboard History, S for a new shelf.',
