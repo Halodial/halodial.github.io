@@ -46,7 +46,7 @@ export const MANUAL: ManualPage[] = [
         shot('settings-appearance', 2578, 1468, 'Settings, Appearance page: the real dial and shelf in Glass and Solid over the desktop picture', 'Appearance shows the real dial and shelf, in each look, over your own desktop picture.'),
       ] },
       { id: 'permissions', title: 'Permissions', blocks: [
-        { p: 'Halodial asks for each permission only when you first use something that needs it.' },
+        { p: 'The first time you open Halodial, the welcome walks through each permission on a page of its own: what it unlocks, an **Allow** button that shows macOS’s prompt (or opens the right place in System Settings), and a tick once it’s allowed. Skip any you don’t need; a feature that needs one asks again when you use it. **Settings › About › Show Welcome Again** brings it back.' },
         { keys: [
           ['Accessibility', 'Pasting from Clipboard History, the Hyper key, Dock clicks and smooth scrolling.'],
           ['Screen Recording', 'Capture, and Hide Desktop Icons showing your real wallpaper.'],
@@ -63,7 +63,7 @@ export const MANUAL: ManualPage[] = [
     hero: shot('settings-keyboard', 2578, 1468, 'Settings, Keyboard page: Hyper Key switch, the key it uses, and the dial, clipboard, capture and shelf shortcuts'),
     sections: [
       { id: 'hyper', title: 'The Hyper key', blocks: [
-        { p: 'Turn it on in **Settings › Keyboard**. Hold the Hyper key and press a letter: Halodial sees ⌃⌥⇧⌘ plus that letter, written ✦ in Halodial.' },
+        { p: 'It’s on from the start, set to Caps Lock (turn it off in **Settings › Keyboard**). Hold the Hyper key and press a letter: Halodial sees ⌃⌥⇧⌘ plus that letter, written ✦ in Halodial. It needs Accessibility; until that’s allowed, the shortcuts without ✦ stay in place.' },
         { list: [
           '**Key**: Caps Lock (⇪), right Command, right Option or right Control.',
           '**Quick press**: what Caps Lock does when you tap it alone: toggle Caps Lock as usual, send Escape, or nothing.',
@@ -82,7 +82,7 @@ export const MANUAL: ManualPage[] = [
           ['{{⌥⌘C}}', 'Open the file dial for the files selected in Finder.'],
           ['Hold {{⌘}} while dragging', 'Open the file dial under the pointer.'],
         ] },
-        { p: 'Without the Hyper key the dial is {{⌃⌥Space}}, Clipboard History {{⌃⌘V}} and a new shelf {{⌥⌘S}}. Click any shortcut in Settings and press new keys to change it; ↺ brings the default back. A mode can have a shortcut of its own, and so can muting the microphone.' },
+        { p: 'Without the Hyper key the dial is {{⌃⌥Space}}, Clipboard History {{⌃⌘V}} and a new shelf {{⌥⌘S}}. Click any shortcut in Settings and press new keys to change it; ↺ brings the default back. Each shortcut’s line in Settings says which one you have, and how to get the ✦ one. A mode can have a shortcut of its own, and so can muting the microphone.' },
       ] },
     ],
   },
@@ -226,6 +226,17 @@ export const MANUAL: ManualPage[] = [
           '**Keep Awake** has a timer: 30 minutes to 8 hours, or until downloads finish.',
           '**Awake with Lid Closed** keeps the Mac running with the lid shut. The first time, macOS asks for your password once; it turns itself off below 15% battery.',
           '**Do Not Disturb**: Set Up… makes two shortcuts for you; click Add Shortcut in each.',
+        ] },
+      ] },
+      { id: 'customise', title: 'Make it yours', blocks: [
+        { p: 'Keep only the tabs you use: click **⊞** at the bottom of the panel, or right-click the tabs, and untick the rest. Everything shows until you change it, and one tab always stays.' },
+        { p: '**Settings › Control Panel** has it all in one place:' },
+        { list: [
+          '**Tabs**: show or hide each one, and pick the tab the panel **opens on** (or the last one used).',
+          '**Switches**: the eye shows or hides a switch in the panel, the pin keeps it at the top. Modes can still use hidden switches.',
+          '**AI Usage**: the menu bar timer and session %, alerts, and keeping the Mac awake while Claude works.',
+          '**Network**: speeds in bits per second, like a speed test.',
+          '**Reset Control Panel** shows everything again.',
         ] },
       ] },
       { id: 'modes', title: 'Modes', blocks: [

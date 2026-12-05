@@ -6,6 +6,13 @@ export const metadata: Metadata = { title: "What's new", description: 'Every Hal
 
 // Newest first. Matches the release notes on GitHub (Halodial/releases).
 const RELEASE_LIST: [version: string, date: string, items: string[]][] = [
+  ['1.4.1', '5 December 2026', [
+    'A new welcome walks you through each permission, one page at a time: what it unlocks, an Allow button, and a tick once it\'s allowed. Skip any you don\'t need.',
+    'Hyper key on by default: hold Caps Lock and press D for the dial, V for Clipboard History, S for a new shelf.',
+    'Choose which control panel tabs to show, from the panel\'s new ⊞ button or a right click on the tabs.',
+    'Settings › Control Panel: the tabs and the one the panel opens on, which switches show or stay pinned, AI alerts and network units.',
+    'Fixed: Settings › Keyboard now says which shortcut you really have.',
+  ]],
   ['1.4.0', '5 December 2026', [
     'A control panel in the menu bar: click the icon for Modes, one-click switches and live System, Network, Disk and Power numbers. Right-click still opens the menu.',
     'Modes (Recording, Call, Presentation, Deep Work and more) start in calls, Meet in a browser too, while recording, with an app, a display, a Wi-Fi network, at set times or from a shortcut, and put everything back when they end.',
