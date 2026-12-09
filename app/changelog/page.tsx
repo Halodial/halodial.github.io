@@ -6,6 +6,18 @@ export const metadata: Metadata = { title: "What's new", description: 'Every Hal
 
 // Newest first. Matches the release notes on GitHub (Halodial/releases).
 const RELEASE_LIST: [version: string, date: string, items: string[]][] = [
+  ['1.6.1', '10 December 2026', [
+    'The control panel tells you when a new version is out: an Update available bar at the top with the version, and an Update button that installs it.',
+  ]],
+  ['1.6.0', '10 December 2026', [
+    'A PDF editor: reorder, turn, duplicate and remove pages, merge PDFs in the order you want, pick a paper size, margins and a background (or none), add page numbers, make the file smaller and set a password. Open it from the dial\'s Make PDF… or Merge…, or from the shelf.',
+    'A new video editor: clips on a timeline you can split, trim and reorder, transitions between clips, a music track, plus speed, crop, captions, fades and zoom on clicks. Undo and redo all the way.',
+    'Screen recording: stop it from Halodial\'s menu bar icon, show the keys you press, add a camera bubble, and the recording card comes up right away.',
+    'Clipboard: history is kept across restarts (a week by default), text in copied pictures is searchable, a paste stack, snippets, and copies from Keychain Access and Passwords are never kept.',
+    'Rename many files at once from the dial, folder rules that tidy new files for you, Report a Problem, and export or import your settings.',
+    'The control panel\'s Controls tab has screen recording and clipboard controls, and you choose which controls show.',
+    'Fixed: the dial\'s sound going quiet after a while, a clipboard paste that needed a second click, and a slow first file dial.',
+  ]],
   ['1.5.0', '6 December 2026', [
     'A window switcher on ⌘Tab: every window, not just every app. Pick Stage (one big picture over a strip) or Apps, then windows (app icons with the chosen app\'s windows under them). While ⌘ is held, W closes a window, M minimises it, Q quits its app, F searches by name. The most recent window comes first, minimised ones too, and picking a minimised window brings it back.',
     'Dock previews: rest on a Dock icon to see the app\'s windows, click one, or minimise and close them from there. Click the front app\'s Dock icon to minimise it.',
