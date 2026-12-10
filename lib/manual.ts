@@ -126,6 +126,7 @@ export const MANUAL: ManualPage[] = [
   {
     slug: 'pdf', group: 'Core features', title: 'PDF editor',
     lede: 'Make a PDF from pictures, merge PDFs, and reorder, turn or remove pages, with every page shown the way it will be saved.',
+    hero: shot('pdf-editor', 2880, 1784, 'The PDF editor: five pages in a grid, a two-page PDF and three photos, with the Files list, paper size, orientation, picture fit and margin on the right'),
     sections: [
       { id: 'open', title: 'Opening it', blocks: [
         { list: [
@@ -232,7 +233,7 @@ export const MANUAL: ManualPage[] = [
           '**Pin** keeps it floating on screen.',
           'Hold {{⌘}} on the card for the file dial: convert or share the capture straight away.',
         ] },
-        shot('settings-capture', 1800, 1332, 'Settings, Screenshots page: the shortcut, the three-finger tap, and what happens after a capture'),
+        shot('settings-capture', 2600, 1588, 'Settings, Screenshots page: the shortcut, the three-finger tap, and what happens after a capture'),
       ] },
     ],
   },
@@ -270,7 +271,8 @@ export const MANUAL: ManualPage[] = [
           '**Save the frame**: the camera button saves the picture under the playhead.',
           '{{⌘Z}} undoes, {{⇧⌘Z}} redoes.',
         ] },
-        { p: 'The tabs on the side change the whole video:' },
+        shot('video-editor', 2400, 1808, 'The video editor: three clips on a timeline with dissolves between them, a Soft piano music track under them, and the Adjust tab', 'Three clips with dissolves between them, and music underneath.'),
+        { p: 'The tabs under the timeline change the whole video:' },
         { list: [
           '**Adjust**: speed from 0.5× to 2×, turn, mirror, volume (up to 200%), fade in and out, and **Zoom on clicks**: the picture zooms in on each click you made while recording (needs **Remember clicks for zoom**, below).',
           '**Crop**: drag the frame or its corners, or pick 16:9, 9:16, 1:1 or 4:5.',
@@ -292,7 +294,7 @@ export const MANUAL: ManualPage[] = [
           '**Remember clicks for zoom**: keeps where you clicked, for **Zoom on clicks** in the video editor.',
           '**Floating stop button**: a Stop button at the top of the screen, as well as the one in the menu bar.',
         ] },
-        shot('settings-recording', 1800, 1332, 'Settings, Screen Recording page: save to, then open in, timer, remember the last area, sound, microphone, pointer, clicks and frame rate'),
+        shot('settings-recording', 2600, 1588, 'Settings, Screen Recording page: save to, then open in, timer, remember the last area, sound, microphone, pointer, clicks and frame rate'),
         { tip: 'Recordings need macOS 15 or later.' },
       ] },
     ],
@@ -348,7 +350,7 @@ export const MANUAL: ManualPage[] = [
           '**Never keep copies from**: add apps whose copies Halodial should ignore, such as a banking app.',
           '**Clear history**: everything except pins.',
         ] },
-        shot('settings-clipboard', 1800, 1332, 'Settings, Clipboard page: shortcut, how many items to keep, clear history, and apps whose copies are never kept'),
+        shot('settings-clipboard', 2600, 1588, 'Settings, Clipboard page: shortcut, keep history for, how many items to keep, clear history, text recognition and Universal Clipboard'),
       ] },
     ],
   },
@@ -396,6 +398,7 @@ export const MANUAL: ManualPage[] = [
           '**Network**, **Disk** and **Power**: speeds and apps using the network, disk space, health and live activity, battery and what uses energy.',
           '**Halodial**: the right-click menu as cards.',
         ] },
+        shot('panel-controls', 1320, 1712, 'The control panel with an Update available banner at the top and the Controls tab: window switcher, Dock previews, quit when the last window closes, and more', 'The Controls tab, with the Update available bar at the top.', true),
         { p: 'In **Controls**, Screen recording and Clipboard have sections of their own (keystrokes, camera bubble, paste stack, snippets and more). **Edit** shows an eye beside every row: click it to hide a control you don’t use.' },
         { tip: 'When a new version of Halodial is out, a blue **Update available** bar shows at the top of the control panel. Click **Update** to install it.' },
         shot('panel-halodial', 1306, 1634, 'The Halodial tab: new shelf, recent shelves, launcher, capture, clipboard, music switches', undefined, true),
@@ -432,7 +435,7 @@ export const MANUAL: ManualPage[] = [
   {
     slug: 'controls', group: 'Your Mac', title: 'Windows & Dock',
     lede: 'Every window on ⌘Tab, previews on the Dock, Finder cut and paste, and small fixes for apps and the mouse.',
-    hero: shot('settings-windows', 1800, 1332, 'Settings, Windows & Dock page: window switcher and its style, Dock preview, quit on close with the apps that stay open', 'Settings › Windows & Dock. The same switches are in the control panel’s Controls tab.'),
+    hero: shot('settings-windows', 2600, 1588, 'Settings, Windows & Dock page: window switcher and its style, Dock preview, quit on close with the apps that stay open', 'Settings › Windows & Dock. The same switches are in the control panel’s Controls tab.'),
     sections: [
       { id: 'switcher', title: 'Window switcher on ⌘Tab', blocks: [
         { p: 'Every window, not just every app. Hold {{⌘}} and press {{Tab}}; let go of {{⌘}} to switch. Two looks, in Settings › Windows & Dock › Style:' },
