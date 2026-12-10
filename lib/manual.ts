@@ -42,7 +42,9 @@ export const MANUAL: ManualPage[] = [
           '**‹ ›** go back and forward between pages, like a browser ({{⌘[}} and {{⌘]}}). The first button hides the sidebar.',
           '**ⓘ** opens the page of this manual for whatever you’re looking at.',
           'While Settings is open, Halodial shows its icon in the Dock; minimising sends Settings into it, and clicking the icon brings it back.',
+          '**Settings › About**: **Report a problem** puts Halodial’s log, its last crash reports and your Mac’s version in a zip on the Desktop for you to attach (nothing is sent). **Export…** and **Import…** move your settings to another Mac.',
         ] },
+        { p: 'Halodial checks for updates once a day. When a new version is out, the control panel shows **Update available** at the top; click **Update** to install it. **Settings › About › Check for Updates…** looks right away.' },
         shot('settings-appearance', 2578, 1468, 'Settings, Appearance page: the real dial and shelf in Glass and Solid over the desktop picture', 'Appearance shows the real dial and shelf, in each look, over your own desktop picture.'),
       ] },
       { id: 'permissions', title: 'Permissions', blocks: [
@@ -99,13 +101,57 @@ export const MANUAL: ManualPage[] = [
       ] },
       { id: 'use', title: 'Picking an option', blocks: [
         { list: [
-          '**File**: copy, move, AirDrop, copy the path, open in Terminal or in another app.',
+          '**File**: copy, move, AirDrop, copy the path, open in Terminal or in another app, and **Rename…** for many files at once (see below).',
           '**Convert**: every format the files can become, for example JPG, PNG, HEIC, WebP, AVIF or PDF for images. See [all formats](/formats/).',
-          '**Edit**: compress, crop, resize, rotate, remove metadata, make a PDF, edit video, trim audio, and **Unlock** a password-protected PDF (it asks for the password and saves a copy without it).',
+          '**Edit**: compress, crop, resize, rotate, remove metadata, edit video, trim audio, and **Unlock** a password-protected PDF (it asks for the password and saves a copy without it). **Make PDF…** on pictures and **Merge…** on PDFs open the [PDF editor](/manual/pdf/).',
           '**Share**: the Mac’s share options and your recipes.',
         ] },
         { p: 'Move toward a slot and drop the file there, or rest on a slot with › for a moment and its options fill the ring. The hub goes back a level. With the keyboard: arrows move, {{↑}} opens, {{↩}} runs, {{Esc}} closes.' },
         { p: 'While a conversion runs, the rim fills as files finish and the hub shows ✓ when it’s done. Recipes chain steps, such as resize then WebP; build them in Settings › Recipes, or start from [the recipe ideas](/recipes/).' },
+      ] },
+      { id: 'rename', title: 'Renaming many files', blocks: [
+        { p: '**File › Rename…** opens a list of the files with their new names beside them, updated as you type. Nothing changes until you click Rename, and Undo puts the old names back.' },
+        { keys: [
+          ['{name}', 'The file’s current name.'],
+          ['{n}, {n:3}', 'A number counting up (pick where it starts); {n:3} pads it to 001, 002…'],
+          ['{date}', 'The file’s date.'],
+        ] },
+        { p: '**Find** and **Replace** change part of every name, for example spaces to dashes.' },
+      ] },
+      { id: 'rules', title: 'Folder rules', blocks: [
+        { p: 'In **Settings › Recipes › Folder rules**, pick a folder to watch (Downloads, say). When a file lands there, Halodial runs a recipe on it, moves it to another folder, or both. A rule can take any file or only pictures, videos, sound, PDFs or documents. Files a rule makes aren’t touched again.' },
+      ] },
+    ],
+  },
+  {
+    slug: 'pdf', group: 'Core features', title: 'PDF editor',
+    lede: 'Make a PDF from pictures, merge PDFs, and reorder, turn or remove pages, with every page shown the way it will be saved.',
+    sections: [
+      { id: 'open', title: 'Opening it', blocks: [
+        { list: [
+          'Pictures: **Edit › Make PDF…** in the file dial, or **Convert › PDF…**.',
+          'Two or more PDFs: **Edit › Merge…**. One PDF: **Open editor**.',
+          'A shelf’s **PDF** button opens its files in the editor.',
+          'Once it’s open, drop more pictures or PDFs into it.',
+        ] },
+      ] },
+      { id: 'pages', title: 'Pages', blocks: [
+        { list: [
+          'Drag a page to move it. Click to select, {{⌘}}-click or {{⇧}}-click for more, or Select All.',
+          'Turn, duplicate or remove the selected pages; **Reverse Order**; add a **Blank Page**. Right-click a page for the same, plus Insert Blank Page After.',
+          'Double-click a page to see it large. The slider sets the size of the thumbnails.',
+          '**Files (merge order)** lists each file when there’s more than one: move one up or down (its pages move together), or sort with **Files by Name**.',
+          '{{⌘Z}} undoes, {{⇧⌘Z}} redoes.',
+        ] },
+      ] },
+      { id: 'layout', title: 'Paper and saving', blocks: [
+        { list: [
+          '**Paper size**, **Orientation**, **Fit Page** or **Fill Page** for pictures, and **Margin** apply to every page. **Background**: a colour, or none.',
+          '**Page numbers**: None, Centre, Right, or “1 of N”.',
+          '**Compression**: Original, Smaller or Smallest.',
+          '**Password**: the PDF asks for it before it opens.',
+          'Name the file, then **Save** puts the new PDF next to the first file, or **Save As…** anywhere else. The originals aren’t changed.',
+        ] },
       ] },
     ],
   },
@@ -199,7 +245,7 @@ export const MANUAL: ManualPage[] = [
         { list: [
           'Press {{⇧⌘2}}, then {{R}} (or click **Record** in the bar). Drag an area, click a window, or press {{Space}} for the whole screen.',
           'Or choose **Record Screen…** in the menu, the launcher’s Capture ring or the control panel’s Halodial tab.',
-          'A small pill counts the time. Click **Stop**, or press {{⇧⌘2}} again. The pill never shows in the video.',
+          'The time shows in Halodial’s menu bar icon beside a red ●. Click it to stop, or press {{⇧⌘2}} again. Want a button on screen too? Turn on **Floating stop button**. Neither shows in the video.',
           'With **Remember the last area** on, last time’s area is waiting: press {{↩}} or click inside it to record it again.',
         ] },
       ] },
@@ -213,14 +259,23 @@ export const MANUAL: ManualPage[] = [
         ] },
       ] },
       { id: 'editor', title: 'The video editor', blocks: [
-        { p: 'Drag the two handles on the strip of frames to choose the part you want; press {{Space}} to play it. Then use the tabs:' },
+        { p: 'Every clip sits on a timeline under the picture. Press {{Space}} to play, drag the playhead to scrub, and use {{←}} {{→}} to step one frame ({{⇧}} for a second).' },
         { list: [
-          '**Basics**: **Keep** the selection, or **Cut out** to remove it and join what’s either side. Speed from 0.5× to 2×, turn left or right, sound on or off.',
+          '**Trim**: point at a clip and drag the handle at either end. Dragging back out gives the video back.',
+          '**Split**: the scissors on the playhead, or {{S}}, cut the clip there.',
+          '**Select**: click a clip, {{⌘}} or {{⇧}}-click for more, or drag a box around several. {{⌫}} removes them; drag a clip to move it; Duplicate copies it.',
+          '**Add videos**: the **+** after the last clip, the **+** between two clips, or drop videos on the timeline.',
+          '**Transitions**: the button between two clips: Dissolve, Slide, Push, Circle Wipe, Line Wipe, Color Wipe, Fade to Black, Zoom or Stack, 0.3 to 1.5 seconds long. **Use on Every Cut** puts it everywhere.',
+          '**Music**: **Add audio** puts a sound file under the video; trim it, drag it along and set its volume.',
+          '**Save the frame**: the camera button saves the picture under the playhead.',
+          '{{⌘Z}} undoes, {{⇧⌘Z}} redoes.',
+        ] },
+        { p: 'The tabs on the side change the whole video:' },
+        { list: [
+          '**Adjust**: speed from 0.5× to 2×, turn, mirror, volume (up to 200%), fade in and out, and **Zoom on clicks**: the picture zooms in on each click you made while recording (needs **Remember clicks for zoom**, below).',
           '**Crop**: drag the frame or its corners, or pick 16:9, 9:16, 1:1 or 4:5.',
           '**Text**: a title at the top, middle or bottom, for the whole video or the first 3 seconds, and **captions from the speech** (**Save .srt** keeps them as a subtitle file).',
-          '**Split & Join**: **Split at playhead** as many times as you like to save one file per part, or add other clips before or after this one to save them as one video.',
         ] },
-        shot('video-editor', 1680, 1344, 'The video editor: the video with a title, a strip of frames with two handles, the Text tab, and Save as MP4 at full quality', 'The Text tab: a title at the bottom of the picture.'),
         { p: '**Save as** MP4, MOV, GIF or WebM, at full quality or under a file size you pick (50, 25, 10, 8 or 5 MB). The editor shows the file’s size now and about what it will save. New files go next to the original, which isn’t changed.' },
       ] },
       { id: 'settings', title: 'Settings › Screen Recording', blocks: [
@@ -229,6 +284,13 @@ export const MANUAL: ManualPage[] = [
           '**Timer**: count down 5 or 10 seconds after you pick, before recording starts.',
           '**The Mac’s sound** and **Microphone** (your Mac’s default microphone at first, or pick one). macOS asks for the microphone once.',
           '**Show the pointer**, **Show mouse clicks**, and **30 or 60 fps**.',
+        ] },
+        { p: '**While recording**, each one its own switch:' },
+        { list: [
+          '**Show keystrokes**: the keys you press appear at the bottom of the video. **Which keys**: shortcuts only (keys with ⌘ ⌃ ⌥, plus Return, Esc and arrows), or all keys.',
+          '**Camera bubble**: your camera in a round bubble at the bottom left, in three sizes; drag it anywhere while recording. macOS asks for the camera once.',
+          '**Remember clicks for zoom**: keeps where you clicked, for **Zoom on clicks** in the video editor.',
+          '**Floating stop button**: a Stop button at the top of the screen, as well as the one in the menu bar.',
         ] },
         shot('settings-recording', 1800, 1332, 'Settings, Screen Recording page: save to, then open in, timer, remember the last area, sound, microphone, pointer, clicks and frame rate'),
         { tip: 'Recordings need macOS 15 or later.' },
@@ -245,7 +307,7 @@ export const MANUAL: ManualPage[] = [
       ] },
       { id: 'use', title: 'Finding and pasting', blocks: [
         { list: [
-          'Type to search; pick All Types, Text, Images, Links or Files.',
+          'Type to search; pick All Types, Text, Images, Links, Files or Snippets. Search finds words inside copied pictures too (see Text Recognition below).',
           'The preview shows the whole text or picture, the app it came from, characters and words, how many times you copied it and when.',
           'Copying the same thing again moves it to the top instead of adding it twice.',
         ] },
@@ -259,16 +321,30 @@ export const MANUAL: ManualPage[] = [
           ['{{Esc}}', 'Close and go back to your app.'],
         ] },
       ] },
+      { id: 'stack', title: 'Paste stack', blocks: [
+        { p: 'For filling in forms: copy several things in order, then each {{⌘V}} pastes the next one. Turn it on in **Settings › Clipboard › Paste stack**, then start it with the **Paste Stack** button in the Clipboard window or a shortcut you set there. A pill at the top of the screen counts what’s left; it stops by itself when the stack is empty.' },
+      ] },
+      { id: 'snippets', title: 'Snippets', blocks: [
+        { p: 'Text you paste often, like an address or a reply. Add them in **Settings › Clipboard › Snippets** with a name and the text; they show in the Clipboard window under Snippets, or when you search for them. These are filled in when you paste:' },
+        { keys: [
+          ['{date}, {time}', 'Today’s date, the time now.'],
+          ['{clipboard}', 'What’s on the clipboard.'],
+          ['{cursor}', 'Where the cursor ends up after pasting.'],
+        ] },
+      ] },
       { id: 'privacy', title: 'Privacy', blocks: [
         { list: [
-          'History is kept in memory only and is gone when Halodial quits. Pinned items are saved on your Mac.',
-          'Anything a password manager marks as concealed or temporary is never kept.',
+          'History is saved on your Mac only, for as long as **Keep history for** says, so it’s still there after a restart. Pick **Until Halodial quits** to keep it in memory only.',
+          'Anything a password manager marks as concealed or temporary is never kept, and copies from Keychain Access and Passwords are ignored from the start.',
           'Clear All in the window removes everything except pins.',
         ] },
       ] },
       { id: 'settings', title: 'Settings › Clipboard', blocks: [
         { list: [
           'The shortcut, and how many items to keep: 50, 150 (at first) or 500.',
+          '**Keep history for**: until Halodial quits, 1 day, 1 week (at first), 1 month, 3 months or 1 year. Older items go; pins stay.',
+          '**Text Recognition**: reads the text in copied pictures on your Mac so search finds it. **Recognition Mode**: Fast uses less of the Mac; Accurate reads small or styled text better.',
+          '**Save Universal Clipboard items immediately**: things copied on your iPhone, iPad or another Mac are kept as soon as they arrive, not only after you paste them.',
           '**Never keep copies from**: add apps whose copies Halodial should ignore, such as a banking app.',
           '**Clear history**: everything except pins.',
         ] },
@@ -320,6 +396,8 @@ export const MANUAL: ManualPage[] = [
           '**Network**, **Disk** and **Power**: speeds and apps using the network, disk space, health and live activity, battery and what uses energy.',
           '**Halodial**: the right-click menu as cards.',
         ] },
+        { p: 'In **Controls**, Screen recording and Clipboard have sections of their own (keystrokes, camera bubble, paste stack, snippets and more). **Edit** shows an eye beside every row: click it to hide a control you don’t use.' },
+        { tip: 'When a new version of Halodial is out, a blue **Update available** bar shows at the top of the control panel. Click **Update** to install it.' },
         shot('panel-halodial', 1306, 1634, 'The Halodial tab: new shelf, recent shelves, launcher, capture, clipboard, music switches', undefined, true),
       ] },
     ],
